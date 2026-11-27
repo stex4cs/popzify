@@ -1,0 +1,111 @@
+/* Dodaci za /youtube; sve ostalo dolazi iz design.module.css. */
+
+/* ---------- intro video ---------- */
+
+.film {
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+/* Video je kadar sa uglovima vizira, ne kartica. */
+.kadar {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border: 1px solid rgba(236, 235, 255, 0.14);
+  border-radius: 4px;
+  overflow: hidden;
+  background: #0b0a14;
+}
+
+.kadar::before,
+.kadar::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  width: 22px;
+  height: 22px;
+  pointer-events: none;
+  border: 0 solid var(--frame);
+}
+
+.kadar::before {
+  top: 12px;
+  left: 12px;
+  border-top-width: 1.5px;
+  border-left-width: 1.5px;
+}
+
+.kadar::after {
+  right: 12px;
+  bottom: 12px;
+  border-right-width: 1.5px;
+  border-bottom-width: 1.5px;
+}
+
+.kadar video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.oznaka {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  color: var(--muted);
+}
+
+.rec {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--rec);
+}
+
+/* ---------- kako radimo ---------- */
+
+.koraci {
+  max-width: 1240px;
+  margin: clamp(56px, 9vw, 110px) auto 0;
+  padding-top: clamp(36px, 6vw, 64px);
+  border-top: 1px solid rgba(236, 235, 255, 0.1);
+}
+
+.koraci > p {
+  color: var(--lilac);
+  margin-bottom: clamp(20px, 3vw, 32px);
+}
+
+.koraci ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: clamp(24px, 4vw, 48px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.koraci li span {
+  color: var(--muted);
+}
+
+.koraci h3 {
+  font-family: var(--f-display);
+  font-weight: 500;
+  font-size: clamp(19px, 2vw, 24px);
+  margin: 10px 0 8px;
+}
+
+.koraci li p {
+  color: var(--muted);
+  line-height: 1.55;
+  max-width: 40ch;
+  margin: 0;
+}
+
+.adresa {
+  margin-top: 18px;
+  color: var(--muted);
+}
