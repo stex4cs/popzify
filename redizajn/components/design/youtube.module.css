@@ -109,3 +109,17 @@
   margin-top: 18px;
   color: var(--muted);
 }
+
+/* Veza ka izvornom Figma fajlu: dokaz da su thumbnailovi editabilni. */
+.figma {
+  margin-top: 14px;
+}
+
+.figma a {
+  color: var(--lilac);
+  border-bottom: 1px solid rgba(185, 166, 255, 0.4);
+}
+
+.figma a:hover {
+  color: var(--ink);
+}

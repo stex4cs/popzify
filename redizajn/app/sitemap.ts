@@ -59,16 +59,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   // Cilj poslovnih mejlova jutjuberima; samo engleski.
-  const youtube = {
-    url: `${BASE}/youtube`,
+  const YT = { en: `${BASE}/youtube`, ru: `${BASE}/youtube/ru` };
+  const youtube = Object.values(YT).map((url) => ({
+    url,
     lastModified: now,
     changeFrequency: "monthly" as const,
     priority: 0.8,
-  };
+    alternates: { languages: YT },
+  }));
 
   return [
     ...dizajn,
-    youtube,
+    ...youtube,
     rasputnica,
     studija,
     prototip,

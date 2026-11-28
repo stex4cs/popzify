@@ -1,6 +1,6 @@
 import { firma } from "@/lib/privatnost";
-import { osoba, veze } from "@/lib/design";
-import { intro, montaza, thumbnailovi, yt } from "@/lib/youtube";
+import { osoba, veze, type Jezik } from "@/lib/design";
+import { figmaArena, intro, montaza, thumbnailovi, tekstovi } from "@/lib/youtube";
 import Galerija from "./Galerija";
 import styles from "./design.module.css";
 import y from "./youtube.module.css";
@@ -14,7 +14,11 @@ import y from "./youtube.module.css";
  * Intro video ima zvuk, pa se ne pusta sam: kontrole i poster, a pustanje
  * je odluka posetioca.
  */
-export default function Youtube() {
+export default function Youtube({ jezik }: { jezik: Jezik }) {
+  const yt = tekstovi[jezik];
+  const drugi = jezik === "en" ? "/youtube/ru" : "/youtube";
+  const pocetna = jezik === "en" ? "/en" : "/ru";
+  const portfolio = jezik === "en" ? "/design" : "/design/ru";
   const natpisi = {
     uvecaj: yt.uvecaj,
     zatvori: yt.zatvori,
@@ -28,7 +32,7 @@ export default function Youtube() {
       <span className="corner tr" />
 
       <header className={styles.top}>
-        <a className={styles.brand} href="/en">
+        <a className={styles.brand} href={pocetna}>
           <b>Pop</b>zify
         </a>
         <div className={styles.desno}>
@@ -39,7 +43,10 @@ export default function Youtube() {
             {yt.editNaslov}
           </a>
           <a className="mono" href="#kontakt">
-            Contact
+            {yt.kontaktVeza}
+          </a>
+          <a className="mono" href={drugi} hrefLang={jezik === "en" ? "ru" : "en"}>
+            {yt.jezik}
           </a>
         </div>
       </header>
@@ -75,7 +82,7 @@ export default function Youtube() {
             controls
             playsInline
             preload="none"
-            aria-label="Stefan Popović — YouTube thumbnails and video editing, 30-second intro"
+            aria-label={yt.videoAlt}
           />
         </div>
         <p className={`mono ${y.oznaka}`}>
@@ -88,6 +95,11 @@ export default function Youtube() {
           <h2 className="display">{yt.thumbNaslov}</h2>
           <p className={`mono ${styles.grana}`}>Arena Sport · YouTube</p>
           <p className={styles.uvodProjekta}>{yt.thumbP}</p>
+          <p className={`mono ${y.figma}`}>
+            <a href={figmaArena} target="_blank" rel="noopener">
+              {yt.figma} ↗
+            </a>
+          </p>
         </div>
         <Galerija slike={thumbnailovi} natpisi={natpisi} />
       </section>
@@ -118,7 +130,7 @@ export default function Youtube() {
         <h2 className="display">{yt.kontaktNaslov}</h2>
         <p className="lead">{yt.kontaktP}</p>
         <div className={styles.akcije}>
-          <a className={styles.dugme} href={`mailto:${firma.email}?subject=Thumbnails%20for%20my%20channel`}>
+          <a className={styles.dugme} href={`mailto:${firma.email}?subject=${encodeURIComponent(yt.temaMejla)}`}>
             {yt.pisi}
           </a>
           <a className={styles.dugmeTiho} href={veze.whatsapp} target="_blank" rel="noopener">
@@ -130,8 +142,8 @@ export default function Youtube() {
 
       <footer className={styles.foot}>
         <p className="mono">
-          {osoba.ime} · {firma.ime} · {firma.sediste} · <a href="/design">{yt.radovi}</a> ·{" "}
-          <a href="/en">{yt.nazad}</a>
+          {osoba.ime} · {firma.ime} · {firma.sediste} · <a href={portfolio}>{yt.radovi}</a> ·{" "}
+          <a href={pocetna}>{yt.nazad}</a>
         </p>
       </footer>
     </main>

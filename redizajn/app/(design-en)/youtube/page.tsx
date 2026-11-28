@@ -6,7 +6,10 @@ export const metadata: Metadata = {
   title: "YouTube thumbnails & video editing | Stefan Popović",
   description:
     "Thumbnails and edits for YouTube channels, from the designer behind Arena Sport's highlight thumbnails. Fixed price per piece, layered files included.",
-  alternates: { canonical: "/youtube" },
+  alternates: {
+    canonical: "/youtube",
+    languages: { en: "/youtube", ru: "/youtube/ru", "x-default": "/youtube" },
+  },
   openGraph: {
     type: "website",
     siteName: "Popzify",
@@ -20,5 +23,5 @@ export const metadata: Metadata = {
 };
 
 export default function Strana() {
-  return <Youtube />;
+  return <Youtube jezik="en" />;
 }
