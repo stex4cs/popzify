@@ -476,6 +476,8 @@ export const projekti: Projekat[] = [
  */
 export const veze = {
   whatsapp: "https://wa.me/381605973212",
+  /** Nenavedena YouTube plejlista: 5 kratkih video prikaza radova. */
+  videoPortfolio: "https://www.youtube.com/playlist?list=PLfjf54JKb0EI",
   telegram: "https://t.me/correctscore7877",
 };
 
@@ -513,6 +515,7 @@ export const tekst = {
     uvod: "Campaign concepts, daily social graphics, broadcast thumbnails and motion — built as systems, themed per brand, and shipped in every format the channel needs.",
     radoviVeza: "Selected work",
     prototipiVeza: "Prototypes",
+    videoVeza: "Video portfolio",
     kontaktVeza: "Contact",
     tokNaslov: "How the work gets made",
     tokP: "Creative direction first, then production built for volume: layered, editable files, so a concept becomes a set of variants, formats and languages without being redrawn. AI sits inside that system for iteration and asset generation, not instead of it.",
@@ -540,6 +543,7 @@ export const tekst = {
     uvod: "Концепции кампаний, ежедневная графика для соцсетей, телевизионные обложки и анимация — собраны как системы, с темой под каждый бренд, и отгружаются в любом формате, который нужен каналу.",
     radoviVeza: "Избранные работы",
     prototipiVeza: "Прототипы",
+    videoVeza: "Видео-портфолио",
     kontaktVeza: "Контакты",
     tokNaslov: "Как это делается",
     tokP: "Сначала креативная дирекция, затем производство, рассчитанное на объём: многослойные редактируемые файлы, чтобы концепция превращалась в набор вариантов, форматов и языков без перерисовки. ИИ работает внутри этой системы — для итераций и генерации ассетов, а не вместо неё.",

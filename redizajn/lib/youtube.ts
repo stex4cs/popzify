@@ -72,6 +72,7 @@ type Tekst = {
   vatsap: string;
   nazad: string;
   radovi: string;
+  video: string;
   jezik: string;
   uvecaj: string;
   zatvori: string;
@@ -107,6 +108,7 @@ export const tekstovi: Record<Jezik, Tekst> = {
     vatsap: "WhatsApp",
     nazad: "Popzify",
     radovi: "Full portfolio",
+    video: "Video portfolio",
     jezik: "Русский",
     uvecaj: "Open full size",
     zatvori: "Close",
@@ -140,6 +142,7 @@ export const tekstovi: Record<Jezik, Tekst> = {
     vatsap: "WhatsApp",
     nazad: "Popzify",
     radovi: "Всё портфолио",
+    video: "Видео-портфолио",
     jezik: "English",
     uvecaj: "Открыть в полном размере",
     zatvori: "Закрыть",

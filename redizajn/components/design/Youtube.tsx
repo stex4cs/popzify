@@ -143,6 +143,10 @@ export default function Youtube({ jezik }: { jezik: Jezik }) {
       <footer className={styles.foot}>
         <p className="mono">
           {osoba.ime} · {firma.ime} · {firma.sediste} · <a href={portfolio}>{yt.radovi}</a> ·{" "}
+          <a href={veze.videoPortfolio} target="_blank" rel="noopener">
+            {yt.video} ↗
+          </a>{" "}
+          ·{" "}
           <a href={pocetna}>{yt.nazad}</a>
         </p>
       </footer>

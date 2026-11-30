@@ -177,7 +177,11 @@ export default function Portfolio({ jezik }: { jezik: Jezik }) {
       <footer className={styles.foot}>
         <p className="mono">
           {osoba.ime} · {firma.ime} · {firma.sediste} · <a href="/ui">UI/UX</a> ·{" "}
-          <a href="/ui/hud">{t.prototipiVeza}</a> · <a href="/en">{t.nazad}</a>
+          <a href="/ui/hud">{t.prototipiVeza}</a> ·{" "}
+          <a href={veze.videoPortfolio} target="_blank" rel="noopener">
+            {t.videoVeza} ↗
+          </a>{" "}
+          · <a href="/en">{t.nazad}</a>
         </p>
       </footer>
     </main>
