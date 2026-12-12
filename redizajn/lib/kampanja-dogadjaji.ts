@@ -18,6 +18,10 @@ import type { Kampanja } from "./kampanje";
  * isti dogadjaj u 16:9 i kao zaseban rez u 9:16, plus fotografije sa
  * iste veceri. Ime dogadjaja i mesta stoje u samom filmu.
  *
+ * Pre njega ide pregled (06 iz YouTube portfolija): konferencije,
+ * sajmovi i sport, da se vidi da ne snimamo samo zurke. Imena u tekstu
+ * su ona koja pisu na natpisima u samom pregledu.
+ *
  * Srpski i engleski se obracaju u mnozini, ruski sa "вы".
  */
 
@@ -92,6 +96,15 @@ const sr: Kampanja = {
     ctaDrugi: "060 5973212",
     oznake: ["Video i fotografija", "16:9 i 9:16", "Registrovana firma"],
     poster: "/dogadjaji/uvod.webp",
+  },
+  pregled: {
+    eyebrow: "Konferencije · sajmovi · sport · proslave",
+    title: "Konferencije, sajmovi i",
+    accent: "sportski eventi.",
+    p: "DSC Europe '26, KGH kongres na Beogradskom sajmu, Wine Vision, Gaming Expo, FNC, ADCC Serbia Nationals i aktivacija za Soccerbet. Pregled događaja koje smo snimali u Beogradu, natpisi u filmu su na engleskom.",
+    src: "/dogadjaji/pregled.mp4",
+    poster: "/dogadjaji/pregled.webp",
+    dugme: "Pustite pregled · sa zvukom",
   },
   film: {
     eyebrow: "ESVS Belgrade 2026 · Nacionalna klasa",
@@ -319,6 +332,15 @@ const en: Kampanja = {
     oznake: ["Video and stills", "16:9 and 9:16", "Registered company"],
     poster: "/dogadjaji/uvod.webp",
   },
+  pregled: {
+    eyebrow: "Conferences · trade fairs · sport · parties",
+    title: "Conferences, trade fairs and",
+    accent: "sports events.",
+    p: "DSC Europe '26, the KGH congress at the Belgrade Fair, Wine Vision, Gaming Expo, FNC, ADCC Serbia Nationals and a Soccerbet brand activation. A reel of events we have filmed in Belgrade.",
+    src: "/dogadjaji/pregled.mp4",
+    poster: "/dogadjaji/pregled.webp",
+    dugme: "Play the reel · with sound",
+  },
   film: {
     eyebrow: "ESVS Belgrade 2026 · Nacionalna klasa",
     title: "A corporate event,",
@@ -544,6 +566,15 @@ const ru: Kampanja = {
     ctaDrugi: "+381 60 5973212",
     oznake: ["Видео и фото", "16:9 и 9:16", "Зарегистрированная компания"],
     poster: "/dogadjaji/uvod.webp",
+  },
+  pregled: {
+    eyebrow: "Конференции · выставки · спорт · праздники",
+    title: "Конференции, выставки и",
+    accent: "спортивные события.",
+    p: "DSC Europe '26, конгресс KGH на Белградской ярмарке, Wine Vision, Gaming Expo, FNC, ADCC Serbia Nationals и промоакция Soccerbet. Подборка мероприятий, которые мы снимали в Белграде; надписи в ролике на английском.",
+    src: "/dogadjaji/pregled.mp4",
+    poster: "/dogadjaji/pregled.webp",
+    dugme: "Смотреть подборку · со звуком",
   },
   film: {
     eyebrow: "ESVS Belgrade 2026 · Nacionalna klasa",

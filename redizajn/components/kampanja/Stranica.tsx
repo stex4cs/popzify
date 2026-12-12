@@ -119,6 +119,23 @@ export default function Stranica({ k, locale }: { k: Kampanja; locale: Locale })
         </section>
       )}
 
+      {/* ---------- pregled vise dogadjaja ---------- */}
+      {k.pregled && (
+        <section className={styles.sekcija}>
+          <p className="mono">{k.pregled.eyebrow}</p>
+          <h2 className="display">
+            {k.pregled.title} <em className="outline">{k.pregled.accent}</em>
+          </h2>
+          <p className="lead">{k.pregled.p}</p>
+          <Film
+            src={k.pregled.src}
+            poster={k.pregled.poster}
+            dugme={k.pregled.dugme}
+            naslov={`${k.pregled.title} ${k.pregled.accent}`}
+          />
+        </section>
+      )}
+
       {/* ---------- film ---------- */}
       {k.film && (
         <section className={styles.sekcija}>

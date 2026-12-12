@@ -33,6 +33,12 @@ export type Kampanja = {
     /** Slika iza uvoda; bez nje uvod stoji na samoj pozadini. */
     poster?: string;
   };
+  /**
+   * Pregled vise razlicitih dogadjaja u jednom filmu, pre glavnog filma:
+   * pokazuje sirinu (konferencije, sajmovi, sport), dok film posle
+   * pokazuje jedno vece do kraja.
+   */
+  pregled?: Odeljak & { src: string; poster: string; dugme: string };
   /** Film u 16:9. Ucitava se tek na klik, sa zvukom. */
   film?: Odeljak & { src: string; poster: string; dugme: string };
   /**
