@@ -1,0 +1,858 @@
+/* Strana o aplikacijama. Isti vizir, paleta i tipografija kao ostatak
+   sajta; pozadina je tiha mreza za prelom, kao list na kom se crta
+   interfejs. Telefoni su u 3D sceni iza teksta (Telefoni.tsx). */
+
+.strana {
+  position: relative;
+  min-height: 100svh;
+  padding: 0 var(--gutter);
+  overflow-x: clip;
+  background:
+    radial-gradient(90% 60% at 72% 8%, rgba(99, 102, 241, 0.16) 0%, rgba(99, 102, 241, 0) 60%),
+    radial-gradient(60% 40% at 8% 92%, rgba(103, 232, 249, 0.05) 0%, rgba(103, 232, 249, 0) 70%),
+    var(--void);
+}
+
+/* Mreza: linije na 8 px modula, svaka osma jaca. Fiksirana, pa tekst
+   klizi preko nje kao preko podloge za crtanje. */
+.strana::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(236, 235, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(236, 235, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(rgba(236, 235, 255, 0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(236, 235, 255, 0.018) 1px, transparent 1px);
+  background-size: 128px 128px, 128px 128px, 16px 16px, 16px 16px;
+  background-position: -1px -1px;
+  mask-image: radial-gradient(120% 90% at 60% 30%, #000 30%, transparent 85%);
+  z-index: 0;
+}
+
+/* Zrno, da povrsina ne bude ravna. */
+.strana::after {
+  content: "";
+  position: fixed;
+  inset: -50%;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  z-index: 0;
+}
+
+/* Tekst ide iznad 3D scene. Uglovi kadra i plutajuce dugme imaju svoj
+   polozaj, pa se ovde ne diraju. */
+.strana > section,
+.strana > header,
+.strana > footer {
+  position: relative;
+  z-index: 1;
+}
+
+.scena {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+  transition: opacity 0.2s linear;
+}
+
+.videoDom {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  left: -10px;
+  top: 0;
+}
+
+.videoDom video {
+  width: 1px;
+  height: 1px;
+}
+
+/* ---------- rezerva bez WebGL-a ---------- */
+
+.rezerva {
+  margin: 24px 0;
+}
+
+.rezerva img {
+  display: block;
+  width: min(260px, 60vw);
+  height: auto;
+  border-radius: 28px;
+  border: 6px solid #1c1c22;
+}
+
+.rezervaUvod {
+  display: flex;
+  gap: 14px;
+}
+
+.rezervaUvod img {
+  width: min(180px, 28vw);
+}
+
+:global(html.ima-3d) .rezerva {
+  display: none;
+}
+
+/* ---------- zajednicko ---------- */
+
+.akcije {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: clamp(24px, 3.4vw, 34px);
+}
+
+.primarno,
+.sporedno {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 26px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 700;
+  font-family: var(--f-display);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.primarno {
+  background: var(--lilac);
+  color: var(--void);
+}
+
+.primarno:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 34px rgba(185, 166, 255, 0.3);
+}
+
+.sporedno {
+  border: 1px solid var(--frame);
+  color: var(--ink);
+  background: rgba(7, 6, 13, 0.4);
+}
+
+.sporedno:hover {
+  border-color: var(--lilac);
+  transform: translateY(-2px);
+}
+
+.glava {
+  max-width: 640px;
+}
+
+.glava h2,
+.najava h2 {
+  font-size: clamp(28px, 4.6vw, 56px);
+  margin: 12px 0 16px;
+}
+
+/* ---------- uvod ---------- */
+
+.uvod {
+  max-width: 1280px;
+  margin: 0 auto;
+  min-height: calc(100svh - 70px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 40px 0 80px;
+}
+
+.uvodTekst {
+  max-width: min(600px, 46vw);
+}
+
+.uvod h1 {
+  font-size: clamp(38px, 5.8vw, 86px);
+  margin: 16px 0 20px;
+}
+
+/* "Приложения" je duza rec od "Aplikacije"; na punoj velicini ulazi
+   ispod telefona. */
+.uvod h1:lang(ru) {
+  font-size: clamp(34px, 4.7vw, 70px);
+}
+
+.uvod .lead {
+  max-width: 50ch;
+}
+
+.oznake {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  list-style: none;
+  margin: clamp(22px, 3.4vw, 32px) 0 0;
+  padding: 0;
+}
+
+.oznake li::before {
+  content: "— ";
+  color: var(--violet);
+}
+
+.hud {
+  position: absolute;
+  left: 0;
+  bottom: 28px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+
+.rec {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--rec);
+  animation: tren 1.6s steps(2, jump-none) infinite;
+}
+
+@keyframes tren {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+/* ---------- brojke ---------- */
+
+.brojke {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid rgba(236, 235, 255, 0.12);
+  border-bottom: 1px solid rgba(236, 235, 255, 0.12);
+  background: rgba(7, 6, 13, 0.55);
+  backdrop-filter: blur(10px);
+}
+
+.brojke > div {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 26px 22px;
+}
+
+.brojke > div + div {
+  border-left: 1px solid rgba(236, 235, 255, 0.12);
+}
+
+.brojke b {
+  font-family: var(--f-display);
+  font-weight: 500;
+  font-size: clamp(34px, 3.8vw, 52px);
+  line-height: 1;
+  color: var(--ink);
+}
+
+.brojke span {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+/* ---------- najava radova ---------- */
+
+.najava {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: clamp(80px, 12vw, 160px) 0 clamp(20px, 4vw, 40px);
+}
+
+.najava .lead {
+  max-width: 52ch;
+}
+
+/* ---------- aplikacija ---------- */
+
+.app {
+  max-width: 1280px;
+  margin: 0 auto;
+  min-height: 140vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(60px, 10vw, 140px) 0;
+}
+
+.appTekst {
+  max-width: min(560px, 44vw);
+}
+
+.desno .appTekst,
+.desno .pregledac {
+  margin-left: auto;
+}
+
+.app h2 {
+  font-size: clamp(30px, 4.4vw, 60px);
+  margin: 14px 0 18px;
+}
+
+.appOznaka {
+  display: flex;
+  gap: 16px;
+  margin: 0;
+}
+
+.appOznaka span {
+  color: var(--ink);
+}
+
+.meta {
+  display: grid;
+  gap: 14px;
+  margin: 28px 0 28px;
+}
+
+.meta div {
+  display: grid;
+  gap: 8px;
+}
+
+.meta dt {
+  margin: 0;
+}
+
+.meta dd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+}
+
+.meta dd span {
+  padding: 5px 10px;
+  border: 1px solid rgba(236, 235, 255, 0.18);
+  border-radius: 4px;
+  font-size: 13px;
+  background: rgba(7, 6, 13, 0.55);
+}
+
+.stavke {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.stavke li {
+  position: relative;
+  padding-left: 22px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.stavke li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 10px;
+  height: 1.5px;
+  background: var(--violet);
+}
+
+.veze {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  list-style: none;
+  margin: 26px 0 0;
+  padding: 0;
+}
+
+.veze a {
+  display: inline-flex;
+  gap: 10px;
+  padding: 10px 16px;
+  border: 1px solid var(--frame);
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  background: rgba(7, 6, 13, 0.5);
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.veze a:hover {
+  border-color: var(--lilac);
+  color: var(--lilac);
+}
+
+.build {
+  margin: 22px 0 0;
+  opacity: 0.8;
+}
+
+/* ---------- prozor pregledaca ---------- */
+
+.pregledac {
+  position: relative;
+  margin: clamp(36px, 5vw, 56px) 0 0;
+  width: min(560px, 44vw);
+  border: 1px solid rgba(236, 235, 255, 0.16);
+  border-radius: 6px;
+  overflow: hidden;
+  background: #0d0c15;
+}
+
+/* Uglovi kadra i na prozoru, kao na ostalim snimcima sajta. */
+.pregledac::before,
+.pregledac::after {
+  content: "";
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border: 0 solid var(--frame);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.pregledac::before {
+  left: 6px;
+  bottom: 30px;
+  border-left-width: 1.5px;
+  border-bottom-width: 1.5px;
+}
+
+.pregledac::after {
+  right: 6px;
+  bottom: 30px;
+  border-right-width: 1.5px;
+  border-bottom-width: 1.5px;
+}
+
+.traka {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 12px;
+  border-bottom: 1px solid rgba(236, 235, 255, 0.1);
+  background: #121120;
+}
+
+.traka i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(236, 235, 255, 0.2);
+}
+
+.traka span {
+  margin-left: 10px;
+  padding: 3px 12px;
+  border-radius: 4px;
+  background: rgba(236, 235, 255, 0.06);
+  text-transform: none;
+  letter-spacing: 0.04em;
+  font-size: 11px;
+}
+
+.webVideo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1280 / 800;
+  object-fit: cover;
+  background: #0d0c15;
+}
+
+.pregledac figcaption {
+  padding: 8px 12px;
+  border-top: 1px solid rgba(236, 235, 255, 0.08);
+}
+
+/* ---------- sve po meri ---------- */
+
+.meri,
+.webSekcija,
+.koraci,
+.probaj,
+.pitanja,
+.upit {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: clamp(70px, 11vw, 140px) 0;
+  border-top: 1px solid rgba(236, 235, 255, 0.1);
+}
+
+.meri {
+  border-top: 0;
+}
+
+.moduli {
+  list-style: none;
+  margin: clamp(36px, 5vw, 56px) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  border-top: 1px solid rgba(236, 235, 255, 0.14);
+  border-left: 1px solid rgba(236, 235, 255, 0.14);
+}
+
+.moduli li {
+  padding: 22px 20px 26px;
+  border-right: 1px solid rgba(236, 235, 255, 0.14);
+  border-bottom: 1px solid rgba(236, 235, 255, 0.14);
+  background: rgba(7, 6, 13, 0.6);
+  transition: background 0.25s ease;
+}
+
+.moduli li:hover {
+  background: rgba(99, 102, 241, 0.08);
+}
+
+.moduli span {
+  color: var(--lilac);
+}
+
+.moduli h3,
+.koraci h3,
+.apk h3 {
+  font-family: var(--f-display);
+  font-weight: 500;
+  font-size: 17px;
+  letter-spacing: -0.01em;
+  margin: 14px 0 8px;
+}
+
+.moduli p,
+.koraci li p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ---------- web ---------- */
+
+.webRed {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(14px, 2vw, 24px);
+  margin-top: clamp(36px, 5vw, 56px);
+}
+
+.webRed .pregledac {
+  width: auto;
+  margin: 0;
+}
+
+.webRed .pregledac:nth-child(2) {
+  transform: translateY(clamp(20px, 4vw, 56px));
+}
+
+/* ---------- koraci ---------- */
+
+.koraci ol {
+  list-style: none;
+  margin: clamp(36px, 5vw, 56px) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  border-top: 1px solid rgba(236, 235, 255, 0.14);
+}
+
+.koraci li {
+  position: relative;
+  padding: 26px 24px 0 0;
+}
+
+.koraci li::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--violet);
+}
+
+.koraci li > span {
+  color: var(--ink);
+}
+
+/* ---------- probajte ---------- */
+
+.apk {
+  list-style: none;
+  margin: clamp(36px, 5vw, 56px) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 24px);
+}
+
+.apk li {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  padding: 22px;
+  border: 1px solid rgba(236, 235, 255, 0.14);
+  border-radius: 6px;
+  background: rgba(7, 6, 13, 0.6);
+}
+
+.apk h3 {
+  margin-top: 0;
+}
+
+.apk .mono {
+  margin: 0 0 16px;
+  text-transform: none;
+  letter-spacing: 0.04em;
+}
+
+.qr {
+  flex: none;
+  width: 116px;
+  height: 116px;
+  padding: 10px;
+  border: 1px solid rgba(236, 235, 255, 0.2);
+  border-radius: 4px;
+}
+
+.napomena {
+  margin: 18px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  max-width: 70ch;
+}
+
+/* ---------- pitanja ---------- */
+
+.pitanja {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(24px, 5vw, 80px);
+}
+
+.pitanja details {
+  border-top: 1px solid rgba(236, 235, 255, 0.14);
+  padding: 18px 0;
+}
+
+.pitanja details:last-child {
+  border-bottom: 1px solid rgba(236, 235, 255, 0.14);
+}
+
+.pitanja summary {
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--f-display);
+  font-weight: 500;
+  font-size: clamp(16px, 1.6vw, 19px);
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.pitanja summary::-webkit-details-marker {
+  display: none;
+}
+
+.pitanja summary::after {
+  content: "+";
+  font-family: var(--f-mono);
+  color: var(--lilac);
+  transition: transform 0.2s ease;
+}
+
+.pitanja details[open] summary::after {
+  transform: rotate(45deg);
+}
+
+.pitanja details p {
+  margin: 12px 0 0;
+  color: var(--muted);
+  max-width: 60ch;
+}
+
+/* ---------- upit ---------- */
+
+.upit {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(24px, 5vw, 80px);
+  align-items: start;
+}
+
+.kontakt {
+  list-style: none;
+  margin: 26px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.kontakt a {
+  font-family: var(--f-display);
+  font-size: clamp(16px, 1.6vw, 20px);
+}
+
+.kontakt a:hover {
+  color: var(--lilac);
+}
+
+/* ---------- uzi ekrani ---------- */
+
+@media (max-width: 1100px) {
+  .moduli {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .brojke {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .brojke > div:nth-child(3) {
+    border-left: 0;
+  }
+
+  .brojke > div:nth-child(n + 3) {
+    border-top: 1px solid rgba(236, 235, 255, 0.12);
+  }
+}
+
+/* Uspravan ekran: telefon je u gornjem delu kadra, tekst ispod njega na
+   podlozi koja ga prekriva kad naidje. */
+@media (max-aspect-ratio: 17/20) {
+  .uvod {
+    justify-content: flex-end;
+    min-height: 100svh;
+    padding-top: 52svh;
+    padding-bottom: 40px;
+  }
+
+  .uvodTekst,
+  .appTekst {
+    max-width: none;
+  }
+
+  .uvodTekst,
+  .appTekst,
+  .najava {
+    position: relative;
+  }
+
+  .brojke {
+    background: rgba(7, 6, 13, 0.94);
+  }
+
+  .uvodTekst::before,
+  .appTekst::before,
+  .najava::before {
+    content: "";
+    position: absolute;
+    inset: -40px calc(var(--gutter) * -1) -24px;
+    background: linear-gradient(to bottom, rgba(7, 6, 13, 0) 0, rgba(7, 6, 13, 0.92) 40px, rgba(7, 6, 13, 0.96) 100%);
+    z-index: -1;
+  }
+
+  /* Najava stoji ispod telefona, kao i tekst aplikacija; podloga krece
+     tek od teksta, da ne prekrije telefone iznad. */
+  .najava {
+    padding-top: 58svh;
+    padding-bottom: 24px;
+  }
+
+  .najava::before {
+    top: calc(58svh - 40px);
+  }
+
+  .hud {
+    display: none;
+  }
+
+  .app {
+    min-height: auto;
+    padding-top: 66svh;
+    padding-bottom: 40px;
+  }
+
+  .desno .appTekst,
+  .desno .pregledac {
+    margin-left: 0;
+  }
+
+  .pregledac {
+    width: 100%;
+  }
+
+  .webRed {
+    grid-template-columns: 1fr;
+  }
+
+  .webRed .pregledac:nth-child(2) {
+    transform: none;
+  }
+
+  .koraci ol {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 0;
+  }
+
+  .apk,
+  .pitanja,
+  .upit {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .uvod h1 {
+    font-size: clamp(32px, 9.4vw, 44px);
+  }
+
+  .brojke > div {
+    flex-direction: column;
+    gap: 6px;
+    padding: 18px 14px;
+  }
+
+  .moduli {
+    grid-template-columns: 1fr;
+  }
+
+  /* Jedna kolona: linija koraka ide uspravno, tacka uz svaki korak. */
+  .koraci ol {
+    grid-template-columns: 1fr;
+    gap: 0;
+    border-top: 0;
+    border-left: 1px solid rgba(236, 235, 255, 0.14);
+  }
+
+  .koraci li {
+    padding: 4px 0 30px 22px;
+  }
+
+  .koraci li::before {
+    top: 8px;
+    left: -4px;
+  }
+
+  .apk li {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .qr {
+    display: none;
+  }
+}

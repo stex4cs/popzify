@@ -156,6 +156,7 @@ export const dict: Record<Locale, Dict> = {
       { put: "reels", tekst: "Sadržaj za mreže" },
       { put: "svadbe", tekst: "Snimanje venčanja" },
       { put: "dogadjaji", tekst: "Događaji i proslave" },
+      { put: "aplikacije", tekst: "Web i mobilne aplikacije" },
       { put: "radovi", tekst: "Radovi" },
     ],
     form: {
@@ -221,6 +222,7 @@ export const dict: Record<Locale, Dict> = {
       { put: "reels", tekst: "Social content" },
       { put: "svadbe", tekst: "Wedding films" },
       { put: "dogadjaji", tekst: "Events and parties" },
+      { put: "aplikacije", tekst: "Web and mobile apps" },
       { put: "radovi", tekst: "Work" },
     ],
     form: {
@@ -286,6 +288,7 @@ export const dict: Record<Locale, Dict> = {
       { put: "reels", tekst: "Контент для соцсетей" },
       { put: "svadbe", tekst: "Свадебная съёмка" },
       { put: "dogadjaji", tekst: "Мероприятия и праздники" },
+      { put: "aplikacije", tekst: "Веб- и мобильные приложения" },
       { put: "radovi", tekst: "Работы" },
     ],
     form: {

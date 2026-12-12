@@ -19,6 +19,7 @@ export default function ContactForm({
   stranica,
   prosireno,
   usluge,
+  uslugaNatpis,
   polja = "rok",
 }: {
   locale: Locale;
@@ -28,6 +29,8 @@ export default function ContactForm({
   prosireno?: boolean;
   /** Sopstveni spisak u polju izbora; bez njega ide opsti. */
   usluge?: string[];
+  /** Natpis iznad tog polja kad "Sta snimamo" ne odgovara strani. */
+  uslugaNatpis?: string;
   /** Sta se pita u prosirenom delu: rok i tempo, ili datum i mesto. */
   polja?: "rok" | "datum";
 }) {
@@ -107,7 +110,7 @@ export default function ContactForm({
             <input name="email" type="email" autoComplete="email" maxLength={160} />
           </label>
           <label>
-            <span className="mono">{t.service}</span>
+            <span className="mono">{uslugaNatpis ?? t.service}</span>
             <select name="usluga" defaultValue="">
               <option value="" disabled>
                 {t.servicePick}

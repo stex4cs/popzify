@@ -11,6 +11,7 @@ const PAGES = [
   "/reels",
   "/svadbe",
   "/dogadjaji",
+  "/aplikacije",
   "/radovi",
   ...slugovi.map((s) => `/radovi/${s}`),
   "/privatnost",
