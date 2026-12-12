@@ -204,12 +204,28 @@ export default function Strana({ s, locale }: { s: StranaT; locale: Locale }) {
 
       {/* ---------- sve po meri ---------- */}
       <section className={styles.meri} data-kadar="meri">
-        <div className={styles.glava}>
-          <p className="mono">{s.meri.eyebrow}</p>
-          <h2 className="display">
-            {s.meri.title} <em className="outline">{s.meri.accent}</em>
-          </h2>
-          <p className="lead">{s.meri.p}</p>
+        <div className={styles.meriGore}>
+          <div className={styles.glava}>
+            <p className="mono">{s.meri.eyebrow}</p>
+            <h2 className="display">
+              {s.meri.title} <em className="outline">{s.meri.accent}</em>
+            </h2>
+            <p className="lead">{s.meri.p}</p>
+          </div>
+          <figure className={styles.admin}>
+            <div className={styles.adminEkran}>
+              <Petlja
+                src="/aplikacije/admin-ortak.mp4"
+                poster="/aplikacije/admin-ortak.webp"
+                className={styles.adminVideo}
+                label={s.admin.oznaka}
+              />
+            </div>
+            <figcaption>
+              <span className="mono">{s.admin.oznaka}</span>
+              <p>{s.admin.p}</p>
+            </figcaption>
+          </figure>
         </div>
         <ul className={styles.moduli}>
           {s.meri.items.map((m, i) => (

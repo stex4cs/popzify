@@ -494,6 +494,57 @@
   border-top: 0;
 }
 
+/* Naslov levo, pravi admin panel desno: dokaz uz tvrdnju "sve po meri". */
+.meriGore {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: clamp(28px, 6vw, 96px);
+  align-items: center;
+}
+
+.admin {
+  margin: 0;
+  display: flex;
+  gap: 24px;
+  align-items: flex-end;
+}
+
+.adminEkran {
+  position: relative;
+  flex: none;
+  width: clamp(200px, 19vw, 270px);
+  aspect-ratio: 540 / 1200;
+  padding: 7px;
+  border-radius: 34px;
+  background: #1b1b21;
+  box-shadow:
+    inset 0 0 0 1px rgba(236, 235, 255, 0.14),
+    0 30px 60px rgba(0, 0, 0, 0.45);
+}
+
+.adminVideo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 27px;
+  background: #12121a;
+}
+
+.admin figcaption {
+  max-width: 230px;
+  padding-bottom: 8px;
+  border-left: 1px solid var(--frame);
+  padding-left: 16px;
+}
+
+.admin figcaption p {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
 .moduli {
   list-style: none;
   margin: clamp(36px, 5vw, 56px) 0 0;
@@ -810,7 +861,8 @@
 
   .apk,
   .pitanja,
-  .upit {
+  .upit,
+  .meriGore {
     grid-template-columns: 1fr;
   }
 }
@@ -850,6 +902,19 @@
   .apk li {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .admin {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .adminEkran {
+    width: min(62vw, 260px);
+  }
+
+  .admin figcaption {
+    max-width: none;
   }
 
   .qr {

@@ -59,6 +59,8 @@ export type Strana = {
   usluge: string[];
   whatsapp: string;
   natpisi: { platforme: string; stek: string; napravljeno: string; web: string; uzivo: string; usluga: string };
+  /** Snimak admin panela Ortaka u sekciji "po meri". */
+  admin: { oznaka: string; p: string };
 };
 
 const veze = {
@@ -262,6 +264,10 @@ const sr: Strana = {
   usluge: ["Web aplikacija", "iOS i Android aplikacija", "Admin panel ili CMS", "Online porudžbine i dostava", "Nešto drugo"],
   whatsapp: "Zdravo, pišem sa strane o aplikacijama. Treba mi aplikacija za…",
   natpisi: { platforme: "Platforme", stek: "Tehnologije", napravljeno: "Šta je napravljeno", web: "Web verzija", uzivo: "uživo", usluga: "Šta pravimo" },
+  admin: {
+    oznaka: "Ortak · admin panel · Android",
+    p: "Panel za vlasnika u istoj aplikaciji: dan na jednom ekranu, kuhinja, ocene, meni sa cenama, statistika i kupci. Na snimku su probni podaci.",
+  },
 };
 
 /* ------------------------------------------------------------------ en */
@@ -444,6 +450,10 @@ const en: Strana = {
   usluge: ["Web app", "iOS and Android app", "Admin panel or CMS", "Online ordering and delivery", "Something else"],
   whatsapp: "Hi, I'm writing from your apps page. I need an app for…",
   natpisi: { platforme: "Platforms", stek: "Stack", napravljeno: "What was built", web: "Web version", uzivo: "live", usluga: "What we build" },
+  admin: {
+    oznaka: "Ortak · admin panel · Android",
+    p: "The owner's panel inside the same app: the day on one screen, kitchen, reviews, menu and prices, stats and customers. The recording uses test data.",
+  },
 };
 
 /* ------------------------------------------------------------------ ru */
@@ -626,6 +636,10 @@ const ru: Strana = {
   usluge: ["Веб-приложение", "Приложение для iOS и Android", "Админ-панель или CMS", "Онлайн-заказы и доставка", "Другое"],
   whatsapp: "Здравствуйте, пишу со страницы о приложениях. Мне нужно приложение для…",
   natpisi: { platforme: "Платформы", stek: "Технологии", napravljeno: "Что сделано", web: "Веб-версия", uzivo: "в эфире", usluga: "Что делаем" },
+  admin: {
+    oznaka: "Ortak · админ-панель · Android",
+    p: "Панель владельца в том же приложении: день на одном экране, кухня, отзывы, меню и цены, статистика и клиенты. На записи тестовые данные.",
+  },
 };
 
 export const aplikacije: Record<Locale, Strana> = { sr, en, ru };
