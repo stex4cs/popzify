@@ -98,7 +98,7 @@ export default function Strana({ s, locale }: { s: StranaT; locale: Locale }) {
           ))}
         </div>
         <p className={`${styles.hud} mono`} aria-hidden="true">
-          <span className={styles.rec} /> {s.natpisi.uzivo} · 60 FPS · 1080 × 2400
+          <span className={styles.rec} /> {s.natpisi.uzivo} · 60 FPS · 1206 × 2622
         </p>
       </section>
 

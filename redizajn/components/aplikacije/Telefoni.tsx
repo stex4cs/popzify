@@ -197,7 +197,7 @@ export default function Telefoni({ ekrani }: { ekrani: EkranUlaz[] }) {
     const keep = <T extends { dispose: () => void }>(x: T) => (disposables.push(x), x);
 
     /* ---- geometrija telefona, deljena ---- */
-    const SW = 0.432, SH = 0.96; // ekran, odnos 1080 × 2400
+    const SW = 0.432, SH = 0.96; // ekran 0.45 (iPhone 1206 × 2622, blago isecen sa strana)
     const BZ = 0.016; // okvir oko ekrana
     const W = SW + BZ * 2, H = SH + BZ * 2, D = 0.05, R = 0.07;
     const BEV = 0.012;
@@ -215,7 +215,6 @@ export default function Telefoni({ ekrani }: { ekrani: EkranUlaz[] }) {
     telo.translate(0, 0, -(D - BEV * 2) / 2);
     const lice = keep(ploca(W - 0.006, H - 0.006, R - 0.004));
     const ekranG = keep(ploca(SW, SH, R - BZ - 0.004));
-    const rupa = keep(new THREE.CircleGeometry(0.0115, 32));
     const ledja = keep(ploca(W - 0.01, H - 0.01, R - 0.006));
     const kamera = keep(ploca(0.15, 0.15, 0.04));
     const sociva = keep(new THREE.CircleGeometry(0.026, 32));
@@ -223,7 +222,6 @@ export default function Telefoni({ ekrani }: { ekrani: EkranUlaz[] }) {
     const crnoStaklo = keep(
       new THREE.MeshPhysicalMaterial({ color: 0x030304, roughness: 0.06, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.04 })
     );
-    const crno = keep(new THREE.MeshBasicMaterial({ color: 0x000000 }));
     const sociMat = keep(new THREE.MeshPhysicalMaterial({ color: 0x0a0a12, roughness: 0.1, metalness: 0.4, clearcoat: 1 }));
 
     // Odsjaj na staklu: dve meke "softbox" trake iz okruzenja, dodate na
@@ -280,9 +278,7 @@ export default function Telefoni({ ekrani }: { ekrani: EkranUlaz[] }) {
       screen.position.z = D / 2 + 0.0009;
       g.add(screen);
 
-      const hole = new THREE.Mesh(rupa, crno);
-      hole.position.set(0, SH / 2 - 0.028, D / 2 + 0.0012);
-      g.add(hole);
+      // Bez rupe za kameru: snimci su sa iPhone-a i vec imaju Dynamic Island.
 
       const glare = new THREE.Mesh(ekranG, odsjajMat);
       glare.position.z = D / 2 + 0.0015;
