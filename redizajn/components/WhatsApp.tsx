@@ -23,11 +23,11 @@ export function WaZnak({ size = 20 }: { size?: number }) {
 }
 
 /** Dugme koje stoji u donjem desnom uglu dok se strana skroluje. */
-export function WaPlutajuce({ poruka, natpis }: { poruka?: string; natpis: string }) {
+export function WaPlutajuce({ poruka, natpis, broj }: { poruka?: string; natpis: string; broj?: string }) {
   return (
     <a
       className={styles.plutajuce}
-      href={waVeza(poruka)}
+      href={waVeza(poruka, broj)}
       target="_blank"
       rel="noopener"
       aria-label={natpis}

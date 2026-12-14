@@ -63,6 +63,14 @@ export type Strana = {
   admin: { oznaka: string; p: string };
 };
 
+/** Na ovoj strani je sav kontakt (poziv i WhatsApp) na jedan broj. */
+export const KONTAKT = {
+  telefon: "+381 60 597 3212",
+  telefonIntl: "+381605973212",
+  waBroj: "381605973212",
+  waIspis: "+381 60 597 3212",
+};
+
 const veze = {
   cspSajt: "https://correctscore.pro",
   cspApk: "/apk/correctscore",

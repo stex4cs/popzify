@@ -334,6 +334,7 @@ export default function Telefoni({ ekrani }: { ekrani: EkranUlaz[] }) {
     const sekcije = Array.from(document.querySelectorAll<HTMLElement>("[data-kadar]"));
 
     let vw = 1, vh = 1, uspravno = false;
+    let siroko = SIROKO;
     const resize = () => {
       const w = window.innerWidth, h = window.innerHeight;
       renderer.setSize(w, h, false);
@@ -342,6 +343,27 @@ export default function Telefoni({ ekrani }: { ekrani: EkranUlaz[] }) {
       vh = 2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
       vw = vh * camera.aspect;
       uspravno = w / h < 0.85;
+      siroko = SIROKO;
+      // Uvod: na uzim sirokim ekranima (oko 1000-1300 px) levi telefon bi
+      // usao u naslov. Tada se telefoni malo smanje i pomere udesno, tek
+      // toliko da leva ivica 4S telefona ostane desno od bloka sa tekstom.
+      const tekst = document.querySelector<HTMLElement>("[data-uvod-tekst]");
+      if (!uspravno && tekst) {
+        const granica = (2 * (tekst.getBoundingClientRect().right + 16)) / w - 1;
+        const ivica = (c: number) => SIROKO.uvod.telefoni[1].x - (c * 0.3) / camera.aspect;
+        const visak = granica - ivica(1);
+        if (visak > 0) {
+          const c = Math.max(0.84, 1 - visak * 0.8);
+          const pomak = Math.max(0, granica - ivica(c)) / (1 - SIROKO.uvod.telefoni[1].x);
+          siroko = {
+            ...SIROKO,
+            uvod: {
+              vid: SIROKO.uvod.vid,
+              telefoni: SIROKO.uvod.telefoni.map((p) => ({ ...p, x: p.x + pomak * (1 - p.x), s: p.s * c })),
+            },
+          };
+        }
+      }
     };
     resize();
     window.addEventListener("resize", resize);
@@ -356,7 +378,7 @@ export default function Telefoni({ ekrani }: { ekrani: EkranUlaz[] }) {
 
     /** Trenutni raspored: pretapanje izmedju dve susedne sekcije. */
     const stanje = (): Kadar => {
-      const mapa = uspravno ? USPRAVNO : SIROKO;
+      const mapa = uspravno ? USPRAVNO : siroko;
       const mid = window.innerHeight / 2;
       const c = sekcije.map((s) => {
         const r = s.getBoundingClientRect();

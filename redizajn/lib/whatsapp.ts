@@ -20,7 +20,7 @@ export const WA_ISPIS = "060 1484066";
  * kaze sa koje strane covek pise, pa se odmah zna da li je svadba ili
  * rodjendan, bez pitanja nazad.
  */
-export function waVeza(poruka?: string): string {
-  const osnova = `https://wa.me/${WA_BROJ}`;
+export function waVeza(poruka?: string, broj: string = WA_BROJ): string {
+  const osnova = `https://wa.me/${broj}`;
   return poruka ? `${osnova}?text=${encodeURIComponent(poruka)}` : osnova;
 }

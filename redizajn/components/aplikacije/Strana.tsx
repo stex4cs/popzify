@@ -1,7 +1,7 @@
 import { dict, htmlLang, type Locale } from "@/lib/i18n";
-import type { Strana as StranaT } from "@/lib/aplikacije";
+import { KONTAKT, type Strana as StranaT } from "@/lib/aplikacije";
 import { firma } from "@/lib/privatnost";
-import { waVeza, WA_ISPIS } from "@/lib/whatsapp";
+import { waVeza } from "@/lib/whatsapp";
 import ContactForm from "../ContactForm";
 import SmoothScroll from "../SmoothScroll";
 import { WaPlutajuce, WaZnak } from "../WhatsApp";
@@ -46,7 +46,7 @@ export default function Strana({ s, locale }: { s: StranaT; locale: Locale }) {
       "@type": "LocalBusiness",
       "@id": "https://popzify.com/#popzify",
       name: "Popzify",
-      telephone: firma.telefonIntl,
+      telephone: KONTAKT.telefonIntl,
       email: firma.email,
     },
     areaServed: [{ "@type": "Country", name: "Srbija" }, { "@type": "Place", name: "Europe" }],
@@ -66,11 +66,11 @@ export default function Strana({ s, locale }: { s: StranaT; locale: Locale }) {
       <span className="corner tl" />
       <span className="corner tr" />
 
-      <Zaglavlje locale={locale} putanja="/aplikacije" />
+      <Zaglavlje locale={locale} putanja="/aplikacije" telefon={KONTAKT.telefon} />
 
       {/* ---------- uvod ---------- */}
       <section className={styles.uvod} data-kadar="uvod">
-        <div className={styles.uvodTekst}>
+        <div className={styles.uvodTekst} data-uvod-tekst>
           <p className="mono">{s.hero.eyebrow}</p>
           <h1 className="display">
             {s.hero.title} <em className="outline">{s.hero.accent}</em>
@@ -80,7 +80,7 @@ export default function Strana({ s, locale }: { s: StranaT; locale: Locale }) {
             <a className={styles.primarno} href="#upit">
               {s.hero.cta}
             </a>
-            <a className={styles.sporedno} href={waVeza(s.whatsapp)} target="_blank" rel="noopener">
+            <a className={styles.sporedno} href={waVeza(s.whatsapp, KONTAKT.waBroj)} target="_blank" rel="noopener">
               <WaZnak size={18} />
               {t.whatsapp}
             </a>
@@ -341,11 +341,11 @@ export default function Strana({ s, locale }: { s: StranaT; locale: Locale }) {
           <p className="lead">{s.kraj.p}</p>
           <ul className={styles.kontakt}>
             <li>
-              <a href={`tel:${firma.telefonIntl}`}>{firma.telefon}</a>
+              <a href={`tel:${KONTAKT.telefonIntl}`}>{KONTAKT.telefon}</a>
             </li>
             <li>
-              <a href={waVeza(s.whatsapp)} target="_blank" rel="noopener">
-                WhatsApp {WA_ISPIS}
+              <a href={waVeza(s.whatsapp, KONTAKT.waBroj)} target="_blank" rel="noopener">
+                WhatsApp {KONTAKT.waIspis}
               </a>
             </li>
             <li>
@@ -356,8 +356,8 @@ export default function Strana({ s, locale }: { s: StranaT; locale: Locale }) {
         <ContactForm locale={locale} stranica="aplikacije" usluge={s.usluge} uslugaNatpis={s.natpisi.usluga} />
       </section>
 
-      <Podnozje locale={locale} />
-      <WaPlutajuce poruka={s.whatsapp} natpis={t.whatsapp} />
+      <Podnozje locale={locale} kontakt={KONTAKT} />
+      <WaPlutajuce poruka={s.whatsapp} natpis={t.whatsapp} broj={KONTAKT.waBroj} />
     </main>
   );
 }

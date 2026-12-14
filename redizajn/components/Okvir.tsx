@@ -43,8 +43,12 @@ export function Zaglavlje({
   );
 }
 
-export function Podnozje({ locale }: { locale: Locale }) {
+/** Kontakt koji strana moze da zameni (npr. /aplikacije: i poziv i WhatsApp na jedan broj). */
+export type Kontakt = { telefon: string; telefonIntl: string; waBroj: string; waIspis: string };
+
+export function Podnozje({ locale, kontakt }: { locale: Locale; kontakt?: Kontakt }) {
   const t = dict[locale];
+  const k: Kontakt = kontakt ?? { telefon: firma.telefon, telefonIntl: firma.telefonIntl, waBroj: "", waIspis: WA_ISPIS };
 
   return (
     <footer className={styles.foot}>
@@ -62,11 +66,11 @@ export function Podnozje({ locale }: { locale: Locale }) {
           <a href={`mailto:${firma.email}`}>{firma.email}</a>
         </li>
         <li>
-          <a href={`tel:${firma.telefonIntl}`}>{firma.telefon}</a>
+          <a href={`tel:${k.telefonIntl}`}>{k.telefon}</a>
         </li>
         <li>
-          <a href={waVeza()} target="_blank" rel="noopener">
-            WhatsApp {WA_ISPIS}
+          <a href={k.waBroj ? waVeza(undefined, k.waBroj) : waVeza()} target="_blank" rel="noopener">
+            WhatsApp {k.waIspis}
           </a>
         </li>
         <li>
