@@ -7,6 +7,7 @@ import SmoothScroll from "../SmoothScroll";
 import { WaPlutajuce, WaZnak } from "../WhatsApp";
 import { Zaglavlje, Podnozje } from "../Okvir";
 import Telefoni from "./Telefoni";
+import Film from "../kampanja/Film";
 import Petlja from "./Petlja";
 import styles from "./aplikacije.module.css";
 
@@ -236,6 +237,24 @@ export default function Strana({ s, locale }: { s: StranaT; locale: Locale }) {
             </li>
           ))}
         </ul>
+      </section>
+
+      {/* ---------- film ---------- */}
+      <section className={styles.filmSekcija}>
+        <div className={styles.glava}>
+          <p className="mono">{s.film.eyebrow}</p>
+          <h2 className="display">
+            {s.film.title} <em className="outline">{s.film.accent}</em>
+          </h2>
+          <p className="lead">{s.film.p}</p>
+        </div>
+        {/* Sirok ekran dobija 16:9, uspravan 9:16; skriveni se nikad ne ucitava (preload none). */}
+        <div className={styles.filmSiroko}>
+          <Film src="/aplikacije/film-169.mp4" poster="/aplikacije/film-169.webp" dugme={s.film.dugme} naslov={`${s.film.title} ${s.film.accent}`} />
+        </div>
+        <div className={styles.filmUspravno}>
+          <Film src="/aplikacije/film-916.mp4" poster="/aplikacije/film-916.webp" dugme={s.film.dugme} naslov={`${s.film.title} ${s.film.accent}`} uspravno />
+        </div>
       </section>
 
       {/* ---------- web ---------- */}

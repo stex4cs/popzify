@@ -51,6 +51,7 @@ export type Strana = {
   radoviNaslov: { eyebrow: string; title: string; accent: string; p: string };
   aplikacije: Aplikacija[];
   meri: { eyebrow: string; title: string; accent: string; p: string; items: { h: string; p: string }[] };
+  film: { eyebrow: string; title: string; accent: string; p: string; dugme: string };
   web: { eyebrow: string; title: string; accent: string; p: string };
   koraci: { eyebrow: string; title: string; accent: string; p: string; steps: { h: string; p: string }[] };
   probaj: { eyebrow: string; title: string; accent: string; p: string; napomena: string };
@@ -209,6 +210,13 @@ const sr: Strana = {
       { h: "Jezici i SEO", p: "Više jezika i pisama, strukturirani podaci, sitemap i brz prvi prikaz." },
       { h: "Objava", p: "Build-ovi, ikonice, snimci ekrana i opis za App Store i Google Play." },
     ],
+  },
+  film: {
+    eyebrow: "Film",
+    title: "Tri aplikacije",
+    accent: "za 38 sekundi.",
+    p: "Correct Score Pro, 4S i Ortak Picerija, snimljeni na iPhone-u i Androidu. Sve što se vidi na ekranima su pravi snimci aplikacija.",
+    dugme: "Pusti film · 0:38",
   },
   web: {
     eyebrow: "Na webu",
@@ -397,6 +405,13 @@ const en: Strana = {
       { h: "Store release", p: "Builds, icons, screenshots and listings for the App Store and Google Play." },
     ],
   },
+  film: {
+    eyebrow: "Film",
+    title: "Three apps",
+    accent: "in 38 seconds.",
+    p: "Correct Score Pro, 4S and Ortak Picerija, recorded on iPhone and Android. Everything on the screens is real footage of the apps.",
+    dugme: "Play film · 0:38",
+  },
   web: {
     eyebrow: "On the web",
     title: "The same app,",
@@ -582,6 +597,13 @@ const ru: Strana = {
       { h: "Языки и SEO", p: "Несколько языков и алфавитов, структурированные данные, sitemap и быстрая загрузка." },
       { h: "Публикация", p: "Сборки, иконки, скриншоты и описание для App Store и Google Play." },
     ],
+  },
+  film: {
+    eyebrow: "Фильм",
+    title: "Три приложения",
+    accent: "за 38 секунд.",
+    p: "Correct Score Pro, 4S и Ortak Picerija, снятые на iPhone и Android. Всё, что видно на экранах, — настоящие записи приложений.",
+    dugme: "Смотреть фильм · 0:38",
   },
   web: {
     eyebrow: "В вебе",

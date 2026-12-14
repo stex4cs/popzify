@@ -479,6 +479,7 @@
 /* ---------- sve po meri ---------- */
 
 .meri,
+.filmSekcija,
 .webSekcija,
 .koraci,
 .probaj,
@@ -919,5 +920,21 @@
 
   .qr {
     display: none;
+  }
+}
+
+/* ---------- film ---------- */
+
+.filmUspravno {
+  display: none;
+}
+
+@media (max-aspect-ratio: 17/20) {
+  .filmSiroko {
+    display: none;
+  }
+
+  .filmUspravno {
+    display: block;
   }
 }
