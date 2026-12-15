@@ -251,7 +251,7 @@ const sr: Strana = {
     items: [
       {
         q: "Koliko košta aplikacija?",
-        a: "Zavisi od toga šta aplikacija radi i na kojim platformama. Opišite je u formi ispod i vraćamo se sa planom, rokom i cenom.",
+        a: "Web aplikacija počinje od 500 €. Konačna cena zavisi od toga šta aplikacija radi i na kojim platformama. Opišite je u formi ispod i vraćamo se sa planom, rokom i cenom.",
       },
       {
         q: "Nativno ili React Native?",
@@ -444,7 +444,7 @@ const en: Strana = {
     items: [
       {
         q: "How much does an app cost?",
-        a: "It depends on what the app does and on which platforms. Describe it in the form below and we come back with a plan, a timeline and a price.",
+        a: "A web app starts at €500. The final price depends on what the app does and on which platforms. Describe it in the form below and we come back with a plan, a timeline and a price.",
       },
       {
         q: "Native or React Native?",
@@ -637,7 +637,7 @@ const ru: Strana = {
     items: [
       {
         q: "Сколько стоит приложение?",
-        a: "Зависит от того, что делает приложение и на каких платформах. Опишите его в форме ниже — мы вернёмся с планом, сроками и ценой.",
+        a: "Веб-приложение — от 500 €. Итоговая цена зависит от того, что делает приложение и на каких платформах. Опишите его в форме ниже — мы вернёмся с планом, сроками и ценой.",
       },
       {
         q: "Нативно или React Native?",

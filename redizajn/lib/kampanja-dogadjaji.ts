@@ -230,7 +230,7 @@ const sr: Kampanja = {
     items: [
       {
         h: "Foto",
-        p: "Samo fotografija.",
+        p: "Samo fotografija, od 150 €.",
         list: [
           "Fotograf na celom događaju",
           "Obrađene fotografije",
@@ -465,7 +465,7 @@ const en: Kampanja = {
     items: [
       {
         h: "Photo",
-        p: "Stills only.",
+        p: "Stills only, from €150.",
         list: [
           "A photographer for the whole event",
           "Edited photographs",
@@ -700,7 +700,7 @@ const ru: Kampanja = {
     items: [
       {
         h: "Фото",
-        p: "Только фотосъёмка.",
+        p: "Только фотосъёмка, от 150 €.",
         list: [
           "Фотограф на всё мероприятие",
           "Обработанные фотографии",
