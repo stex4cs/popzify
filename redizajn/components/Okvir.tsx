@@ -74,8 +74,8 @@ export function Podnozje({ locale, kontakt }: { locale: Locale; kontakt?: Kontak
           </a>
         </li>
         <li>
-          <a href="https://www.instagram.com/lolipopz.bif/" rel="me noopener" target="_blank">
-            @lolipopz.bif
+          <a href="https://www.instagram.com/popzography/" rel="me noopener" target="_blank">
+            @popzography
           </a>
         </li>
       </ul>

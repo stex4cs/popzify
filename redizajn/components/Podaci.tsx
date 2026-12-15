@@ -28,7 +28,7 @@ export default function Podaci({ locale }: { locale: Locale }) {
       addressCountry: "RS",
     },
     areaServed: "RS",
-    sameAs: ["https://www.instagram.com/lolipopz.bif/"],
+    sameAs: ["https://www.instagram.com/popzography/"],
     knowsLanguage: ["sr", "en", "ru"],
   };
 
