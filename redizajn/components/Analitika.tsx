@@ -1,5 +1,6 @@
 import Script from "next/script";
 import { GA_ID, imaAnalitiku, vrsta } from "@/lib/analitika";
+import { JE_INTERNO } from "@/lib/interno";
 
 /**
  * Merenje poseta: GA4 direktno ili preko Tag Managera, zavisno od oblika
@@ -13,6 +14,8 @@ import { GA_ID, imaAnalitiku, vrsta } from "@/lib/analitika";
  * „Page changes based on browser history events" u Enhanced measurement,
  * sto je upaljeno po podrazumevanom podesenju. Rucni page_view uz to bi
  * duplirao svaki prikaz.
+ *
+ * Nase posete ne idu u merenje — vidi lib/interno.ts.
  */
 export default function Analitika() {
   if (!imaAnalitiku) return null;
@@ -21,7 +24,7 @@ export default function Analitika() {
     return (
       <>
         <Script id="gtm" strategy="afterInteractive">
-          {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+          {`if(!${JE_INTERNO})(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
@@ -49,7 +52,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
       />
       <Script id="ga-podesavanje" strategy="afterInteractive">
-        {`window.dataLayer = window.dataLayer || [];
+        {`if(${JE_INTERNO})window['ga-disable-${GA_ID}']=true;
+window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', '${GA_ID}');`}
