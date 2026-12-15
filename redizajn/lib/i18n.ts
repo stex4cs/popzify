@@ -67,6 +67,8 @@ type Dict = {
     headlineAccent: string;
     headlineAfter: string;
     sub: string;
+    /** Vidljiv link sa pocetne na /aplikacije. */
+    aplikacije: string;
     hint: string;
   };
   hud: { rec: string; format: string; lens: string; geo: string };
@@ -122,16 +124,17 @@ type Dict = {
 export const dict: Record<Locale, Dict> = {
   sr: {
     meta: {
-      title: "Popzify — video produkcija iz Beograda",
+      title: "Popzify — video produkcija i izrada aplikacija, Beograd",
       description:
-        "Video produkcija, snimanje dronom, montaža i sadržaj za društvene mreže. Beograd, radimo za ceo region.",
+        "Video produkcija, snimanje dronom, montaža i sadržaj za društvene mreže, i izrada web i mobilnih aplikacija za iOS i Android. Beograd, radimo za ceo region.",
     },
     hero: {
       // Outline akcenat ide na jednu nosecu rec, ne na pomocne.
       headlineBefore: "Snimamo brendove koji se",
       headlineAccent: "pamte.",
       headlineAfter: "",
-      sub: "Video produkcija, snimanje dronom, montaža i social dizajn iz Beograda.",
+      sub: "Video produkcija, snimanje dronom, montaža i social dizajn iz Beograda. Pravimo i web i mobilne aplikacije, od nule.",
+      aplikacije: "Izrada aplikacija · Web · iOS · Android",
       hint: "Pomeri miša i vodi kadar",
     },
     hud: {
@@ -165,9 +168,9 @@ export const dict: Record<Locale, Dict> = {
       phone: "Telefon",
       email: "E-mail",
       optional: "nije obavezno",
-      service: "Šta snimamo",
+      service: "Šta radimo",
       servicePick: "Izaberi",
-      services: ["Svadba", "Događaj ili sajam", "Borilačka veče", "Sadržaj za mreže", "Nešto drugo"],
+      services: ["Svadba", "Događaj ili sajam", "Borilačka veče", "Sadržaj za mreže", "Web ili mobilna aplikacija", "Nešto drugo"],
       message: "Par reči o poslu",
       consent: "Saglasan sam da Popzify obradi ove podatke radi odgovora na upit, u skladu sa ",
       consentLink: "politikom privatnosti",
@@ -189,15 +192,16 @@ export const dict: Record<Locale, Dict> = {
   },
   en: {
     meta: {
-      title: "Popzify — video production from Belgrade",
+      title: "Popzify — video production and app development, Belgrade",
       description:
-        "Video production, drone cinematography, editing and social design. Based in Belgrade, working across the region.",
+        "Video production, drone cinematography, editing and social design, plus web and mobile app development for iOS and Android. Based in Belgrade, working across the region.",
     },
     hero: {
       headlineBefore: "We make brands",
       headlineAccent: "pop",
       headlineAfter: "on screen.",
-      sub: "Video production, drone cinematography, editing and social design from Belgrade.",
+      sub: "Video production, drone cinematography, editing and social design from Belgrade. We also build web and mobile apps, from scratch.",
+      aplikacije: "App development · Web · iOS · Android",
       hint: "Move to direct the shot",
     },
     hud: {
@@ -231,9 +235,9 @@ export const dict: Record<Locale, Dict> = {
       phone: "Phone",
       email: "Email",
       optional: "optional",
-      service: "What we shoot",
+      service: "What you need",
       servicePick: "Pick one",
-      services: ["Wedding", "Event or trade fair", "Fight night", "Social content", "Something else"],
+      services: ["Wedding", "Event or trade fair", "Fight night", "Social content", "Web or mobile app", "Something else"],
       message: "A few words about the job",
       consent: "I agree that Popzify may process this data to answer my enquiry, as set out in the ",
       consentLink: "privacy policy",
@@ -255,15 +259,16 @@ export const dict: Record<Locale, Dict> = {
   },
   ru: {
     meta: {
-      title: "Popzify — видеопродакшн в Белграде",
+      title: "Popzify — видеопродакшн и разработка приложений, Белград",
       description:
-        "Видеосъёмка, съёмка с дрона, монтаж и контент для соцсетей. Белград, работаем по всему региону.",
+        "Видеосъёмка, съёмка с дрона, монтаж и контент для соцсетей, а также разработка веб- и мобильных приложений для iOS и Android. Белград, работаем по всему региону.",
     },
     hero: {
       headlineBefore: "Снимаем бренды, которые",
       headlineAccent: "запоминаются.",
       headlineAfter: "",
-      sub: "Видеопродакшн, съёмка с дрона, монтаж и дизайн для соцсетей. Белград.",
+      sub: "Видеопродакшн, съёмка с дрона, монтаж и дизайн для соцсетей. Белград. Делаем и веб- и мобильные приложения с нуля.",
+      aplikacije: "Разработка приложений · Web · iOS · Android",
       hint: "Ведите мышью — вы управляете кадром",
     },
     hud: {
@@ -297,9 +302,9 @@ export const dict: Record<Locale, Dict> = {
       phone: "Телефон",
       email: "E-mail",
       optional: "необязательно",
-      service: "Что снимаем",
+      service: "Что нужно",
       servicePick: "Выберите",
-      services: ["Свадьба", "Мероприятие или выставка", "Бойцовский вечер", "Контент для соцсетей", "Другое"],
+      services: ["Свадьба", "Мероприятие или выставка", "Бойцовский вечер", "Контент для соцсетей", "Веб- или мобильное приложение", "Другое"],
       message: "Пара слов о задаче",
       consent: "Я согласен(-на), чтобы Popzify обработал эти данные для ответа на заявку, в соответствии с ",
       consentLink: "политикой конфиденциальности",

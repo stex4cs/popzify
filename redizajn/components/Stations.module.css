@@ -67,6 +67,37 @@
   margin-inline: auto;
 }
 
+/* Link na aplikacije u heroju: okvir kao kadar, play trougao iz logoa. */
+.aplikacije {
+  display: inline-flex;
+  justify-self: start;
+  width: fit-content;
+  max-width: 100%;
+  align-items: center;
+  gap: 10px;
+  margin-top: 22px;
+  padding: 12px 16px;
+  border: 1px solid var(--frame);
+  color: var(--ink);
+  text-decoration: none;
+  background: rgba(7, 6, 13, 0.45);
+  backdrop-filter: blur(6px);
+  transition: border-color 0.3s ease, color 0.3s ease;
+}
+
+.aplikacije svg {
+  color: var(--lilac);
+  transition: transform 0.3s ease;
+}
+
+.aplikacije:hover {
+  border-color: var(--lilac);
+}
+
+.aplikacije:hover svg {
+  transform: translateX(2px);
+}
+
 .hint {
   position: absolute;
   left: 50%;

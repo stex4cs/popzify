@@ -55,22 +55,10 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
 
   async redirects() {
-    // Strane bez oznake jezika vode na srpsku verziju. Linkovi u
-    // oglasima i na vizitkama se pisu kao popzify.com/reels, bez /sr,
-    // pa bi inace padali na 404. Nabrojane su izricito, da pravilo ne
-    // pokupi /api, /_next i fajlove iz public.
-    const bezJezika = ["marketing", "reels", "svadbe", "dogadjaji", "radovi", "privatnost"];
-
+    // Pocetna i strane bez oznake jezika (popzify.com, popzify.com/reels)
+    // ne idu odavde nego iz proxy.ts: jezik se bira po drzavi posetioca,
+    // a redirects iz next.config-a se izvrsavaju pre proxy-ja.
     return [
-      // Privremeno (307) dok se ne odluci da li ce detekcija jezika ici
-      // po Accept-Language zaglavlju.
-      { source: "/", destination: "/sr", permanent: false },
-      ...bezJezika.map((p) => ({
-        source: `/${p}`,
-        destination: `/sr/${p}`,
-        permanent: false,
-      })),
-
       // Stare adrese: trajno, jer se te strane nikad ne vracaju.
       ...Object.entries(STARE).flatMap(([stara, nova]) => [
         { source: `/${stara}`, destination: nova, permanent: true },

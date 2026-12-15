@@ -28,6 +28,14 @@ export default function Stations({ locale }: { locale: Locale }) {
             {t.hero.headlineAfter && ` ${t.hero.headlineAfter}`}
           </h1>
           <p className="lead">{t.hero.sub}</p>
+          {/* Aplikacije su druga usluga, a sajt je ceo o videu: bez ovog
+              dugmeta do /aplikacije se stizalo samo iz spiska na dnu. */}
+          <a className={`${styles.aplikacije} mono`} href={`/${locale}/aplikacije`}>
+            <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true">
+              <path d="M7 4l13 8-13 8z" fill="currentColor" />
+            </svg>
+            {t.hero.aplikacije}
+          </a>
         </div>
         <p className={`${styles.hint} mono`}>{t.hero.hint}</p>
       </section>

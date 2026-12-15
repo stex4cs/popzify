@@ -139,7 +139,7 @@ export async function POST(req: Request) {
     red("Ime:", ime) +
     red("Telefon:", telefon) +
     red("Email:", email) +
-    red("Snimamo:", usluga) +
+    red("Usluga:", usluga) +
     red("Rok:", rok) +
     red("Tempo:", tempo) +
     (datum ? red("Datum:", datumIspis(datum)) : "") +
