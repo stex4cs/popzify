@@ -34,6 +34,7 @@ const QR: Record<string, string> = { csp: "/aplikacije/qr-csp.svg", "4s": "/apli
 
 export default function Strana({ s, locale }: { s: StranaT; locale: Locale }) {
   const t = dict[locale];
+  const filmJezik = locale === "sr" ? "" : `-${locale}`;
 
   const usluga = {
     "@context": "https://schema.org",
@@ -248,12 +249,13 @@ export default function Strana({ s, locale }: { s: StranaT; locale: Locale }) {
           </h2>
           <p className="lead">{s.film.p}</p>
         </div>
-        {/* Sirok ekran dobija 16:9, uspravan 9:16; skriveni se nikad ne ucitava (preload none). */}
+        {/* Sirok ekran dobija 16:9, uspravan 9:16; skriveni se nikad ne ucitava (preload none).
+            Svaki jezik ima svoj film (natpisi su prevedeni, snimci ekrana isti). */}
         <div className={styles.filmSiroko}>
-          <Film src="/aplikacije/film-169.mp4" poster="/aplikacije/film-169.webp" dugme={s.film.dugme} naslov={`${s.film.title} ${s.film.accent}`} />
+          <Film src={`/aplikacije/film-169${filmJezik}.mp4`} poster={`/aplikacije/film-169${filmJezik}.webp`} dugme={s.film.dugme} naslov={`${s.film.title} ${s.film.accent}`} />
         </div>
         <div className={styles.filmUspravno}>
-          <Film src="/aplikacije/film-916.mp4" poster="/aplikacije/film-916.webp" dugme={s.film.dugme} naslov={`${s.film.title} ${s.film.accent}`} uspravno />
+          <Film src={`/aplikacije/film-916${filmJezik}.mp4`} poster={`/aplikacije/film-916${filmJezik}.webp`} dugme={s.film.dugme} naslov={`${s.film.title} ${s.film.accent}`} uspravno />
         </div>
       </section>
 
