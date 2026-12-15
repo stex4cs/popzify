@@ -16,7 +16,7 @@ import nodemailer from "nodemailer";
 // ukljucen cacheComponents. Nodemailer radi samo na njemu.
 
 const TO = process.env.LEAD_TO || "business@popzify.com";
-const PHONE = "060 5973212";
+const PHONE = "+381 60 597 3212";
 
 /** Dozvoljeno upita po IP-u u prozoru. Namerno popustljivo: lazno
  *  blokiran covek sa placenog oglasa kosta vise od par visak upita. */

@@ -23,7 +23,7 @@ export const firma = {
   osnovano: "14.02.2024.",
   sediste: "Beograd, Zemun",
   email: "business@popzify.com",
-  telefon: "060 5973212",
+  telefon: "+381 60 597 3212",
   telefonIntl: "+381605973212",
 };
 

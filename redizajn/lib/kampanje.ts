@@ -102,7 +102,7 @@ const reelsSr: Kampanja = {
     sub:
       "Dođemo kod tebe, snimimo sve iz jednog dana, i ti sledećih mesec dana samo gledaš kako izlazi. Montaža, titlovi i objavljivanje su na nama.",
     cta: "Hoću snimke za svoj brend",
-    ctaDrugi: "060 5973212",
+    ctaDrugi: "+381 60 597 3212",
     oznake: ["Sony FX3", "FPV i gimbal dron", "Registrovana firma"],
   },
   bol: {
@@ -236,7 +236,7 @@ const reelsEn: Kampanja = {
     sub:
       "We come to you, shoot everything in a single day, and for the next month you just watch it go out. Editing, subtitles and posting are on us.",
     cta: "I want footage for my brand",
-    ctaDrugi: "+381 60 5973212",
+    ctaDrugi: "+381 60 597 3212",
     oznake: ["Sony FX3", "FPV and gimbal drone", "Registered company"],
   },
   bol: {
@@ -370,7 +370,7 @@ const reelsRu: Kampanja = {
     sub:
       "Приезжаем к вам, за один день снимаем всё, что нужно, а следующий месяц вы просто смотрите, как выходят публикации. Монтаж, субтитры и публикация — на нас.",
     cta: "Хочу видео для своего бренда",
-    ctaDrugi: "+381 60 5973212",
+    ctaDrugi: "+381 60 597 3212",
     oznake: ["Sony FX3", "FPV-дрон и дрон с подвесом", "Зарегистрированная компания"],
   },
   bol: {

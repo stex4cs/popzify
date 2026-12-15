@@ -93,7 +93,7 @@ const sr: Kampanja = {
     sub:
       "Događaj traje jedno veče, snimak ostaje. Snimamo i fotografišemo korporativne proslave, gala večeri, kongrese, rođendane, punoletstva i krštenja. Isti tim radi video i fotografiju: dobijate aftermovie za veliki ekran, poseban rez za Instagram i fotografije sa cele večeri.",
     cta: "Proverite da li smo slobodni",
-    ctaDrugi: "060 5973212",
+    ctaDrugi: "+381 60 597 3212",
     oznake: ["Video i fotografija", "16:9 i 9:16", "Registrovana firma"],
     poster: "/dogadjaji/uvod.webp",
   },
@@ -328,7 +328,7 @@ const en: Kampanja = {
     sub:
       "The event lasts one night; the film stays. We film and photograph corporate parties, gala dinners, congresses, birthdays, 18ths and christenings. One crew does video and stills: you get an aftermovie for the big screen, a separate cut for Instagram and photos from the whole night.",
     cta: "Check if we are free",
-    ctaDrugi: "+381 60 5973212",
+    ctaDrugi: "+381 60 597 3212",
     oznake: ["Video and stills", "16:9 and 9:16", "Registered company"],
     poster: "/dogadjaji/uvod.webp",
   },
@@ -563,7 +563,7 @@ const ru: Kampanja = {
     sub:
       "Вечер проходит — видео остаётся. Снимаем и фотографируем корпоративы, гала-ужины, конгрессы, дни рождения, совершеннолетия и крестины. Видео и фото делает одна команда: вы получаете aftermovie для большого экрана, отдельную версию для Instagram и фотографии со всего вечера.",
     cta: "Проверить свободную дату",
-    ctaDrugi: "+381 60 5973212",
+    ctaDrugi: "+381 60 597 3212",
     oznake: ["Видео и фото", "16:9 и 9:16", "Зарегистрированная компания"],
     poster: "/dogadjaji/uvod.webp",
   },

@@ -46,7 +46,7 @@ const sr: Kampanja = {
     sub:
       "Popzify je jedna ekipa za sve tri stvari: snimamo short form sadržaj, vodimo Meta i Google oglase i pravimo sajtove i aplikacije. Bez tri različita majstora koji jedan drugog krive kad nema rezultata.",
     cta: "Zatraži ponudu",
-    ctaDrugi: "060 5973212",
+    ctaDrugi: "+381 60 597 3212",
     oznake: ["Sony FX3 · FPV i gimbal dron", "Prva verzija sajta za 24h", "Odgovor na upit za 24h"],
   },
   partneri,
@@ -344,7 +344,7 @@ const en: Kampanja = {
     sub:
       "Popzify is one team for all three: we shoot short-form content, run Meta and Google ads, and build websites and apps. No three separate contractors blaming each other when results do not come.",
     cta: "Ask for a quote",
-    ctaDrugi: "+381 60 5973212",
+    ctaDrugi: "+381 60 597 3212",
     oznake: ["Sony FX3 · FPV and gimbal drone", "First site version in 24h", "Reply within 24h"],
   },
   partneri: { naslov: "Brands we have worked with", slike: partneri.slike },
@@ -642,7 +642,7 @@ const ru: Kampanja = {
     sub:
       "Popzify — одна команда на всё: снимаем короткие видео, ведём рекламу в Meta и Google, делаем сайты и приложения. Без трёх разных подрядчиков, которые винят друг друга, когда нет результата.",
     cta: "Запросить предложение",
-    ctaDrugi: "+381 60 5973212",
+    ctaDrugi: "+381 60 597 3212",
     oznake: ["Sony FX3 · FPV-дрон и дрон с подвесом", "Первая версия сайта за 24 часа", "Ответ на заявку за 24 часа"],
   },
   partneri: { naslov: "Бренды, с которыми мы работали", slike: partneri.slike },

@@ -96,7 +96,7 @@ export default function Stations({ locale }: { locale: Locale }) {
               <a href="mailto:business@popzify.com">business@popzify.com</a>
             </li>
             <li>
-              <a href="tel:+381605973212">060 5973212</a>
+              <a href="tel:+381605973212">+381 60 597 3212</a>
             </li>
             <li>
               <a href={waVeza()} target="_blank" rel="noopener">

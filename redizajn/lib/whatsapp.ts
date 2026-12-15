@@ -13,7 +13,7 @@
 export const WA_BROJ = "381601484066";
 
 /** Kako se broj ispisuje ljudima. */
-export const WA_ISPIS = "060 1484066";
+export const WA_ISPIS = "+381 60 148 4066";
 
 /**
  * Veza koja otvara razgovor, po zelji sa vec upisanom porukom. Poruka

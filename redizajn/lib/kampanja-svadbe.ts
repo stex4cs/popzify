@@ -22,7 +22,7 @@ const sr: Kampanja = {
     sub:
       "Vaš dan, onako kako je bio. Snimamo i fotografišemo venčanja i svadbe, a isti tim radi oboje, pa ne morate da usklađujete dve ekipe koje se ne poznaju. Nekoliko kadrova dobijate isto veče, film i fotografije u roku koji piše u ugovoru.",
     cta: "Proverite da li smo slobodni",
-    ctaDrugi: "060 5973212",
+    ctaDrugi: "+381 60 597 3212",
     oznake: ["Video i fotografija", "Dron", "Registrovana firma"],
     poster: "/svadbe/poster.webp",
   },
@@ -204,7 +204,7 @@ const en: Kampanja = {
     sub:
       "Your day, the way it was. We film and photograph weddings, and the same team does both, so you never have to coordinate two crews who have never met. You get a few frames the same evening, the film and the photos within the deadline written into the contract.",
     cta: "Check if we are free",
-    ctaDrugi: "+381 60 5973212",
+    ctaDrugi: "+381 60 597 3212",
     oznake: ["Video and stills", "Drone", "Registered company"],
     poster: "/svadbe/poster.webp",
   },
@@ -385,7 +385,7 @@ const ru: Kampanja = {
     sub:
       "Ваш день — таким, каким он был. Мы снимаем и фотографируем свадьбы, и всё делает одна команда, так что вам не придётся согласовывать две незнакомые друг с другом группы. Несколько кадров вы получите в тот же вечер, фильм и фотографии — в срок, прописанный в договоре.",
     cta: "Проверить свободную дату",
-    ctaDrugi: "+381 60 5973212",
+    ctaDrugi: "+381 60 597 3212",
     oznake: ["Видео и фото", "Дрон", "Зарегистрированная компания"],
     poster: "/svadbe/poster.webp",
   },
