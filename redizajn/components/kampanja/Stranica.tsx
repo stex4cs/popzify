@@ -40,6 +40,27 @@ export default function Stranica({ k, locale }: { k: Kampanja; locale: Locale })
       { "@type": "City", name: "Novi Sad" },
       { "@type": "Country", name: "Srbija" },
     ],
+    ...(k.ponuda && {
+      offers: {
+        "@type": "Offer",
+        name: k.ponuda.naziv,
+        url: `https://popzify.com/${locale}/${k.slug}`,
+        priceCurrency: "EUR",
+        price: k.ponuda.od,
+        priceSpecification: { "@type": "PriceSpecification", minPrice: k.ponuda.od, priceCurrency: "EUR" },
+      },
+    }),
+  };
+
+  // Pitanja i odgovori u obliku koji citaju pretrazivaci i AI alati.
+  const pitanja = k.pitanja && {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: k.pitanja.items.map((p) => ({
+      "@type": "Question",
+      name: p.q,
+      acceptedAnswer: { "@type": "Answer", text: p.a },
+    })),
   };
 
   return (
@@ -49,6 +70,12 @@ export default function Stranica({ k, locale }: { k: Kampanja; locale: Locale })
         // Sadrzaj je nas, ne korisnicki unos.
         dangerouslySetInnerHTML={{ __html: JSON.stringify(usluga) }}
       />
+      {pitanja && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(pitanja) }}
+        />
+      )}
       <span className="corner tl" />
       <span className="corner tr" />
 

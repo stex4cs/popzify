@@ -81,6 +81,7 @@ const altRu = [
 
 const sr: Kampanja = {
   slug: "dogadjaji",
+  ponuda: { naziv: "Fotograf na događaju", od: 150 },
   meta: {
     title: "Snimanje eventova i korporativnih proslava, Beograd | Popzify",
     description:
@@ -316,6 +317,7 @@ const sr: Kampanja = {
 
 const en: Kampanja = {
   slug: "dogadjaji",
+  ponuda: { naziv: "Event photographer", od: 150 },
   meta: {
     title: "Event and corporate party filming, Belgrade | Popzify",
     description:
@@ -551,6 +553,7 @@ const en: Kampanja = {
 
 const ru: Kampanja = {
   slug: "dogadjaji",
+  ponuda: { naziv: "Фотограф на мероприятии", od: 150 },
   meta: {
     title: "Съёмка мероприятий и корпоративов в Белграде | Popzify",
     description:

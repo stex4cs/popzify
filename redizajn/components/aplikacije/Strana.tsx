@@ -52,6 +52,25 @@ export default function Strana({ s, locale }: { s: StranaT; locale: Locale }) {
       email: firma.email,
     },
     areaServed: [{ "@type": "Country", name: "Srbija" }, { "@type": "Place", name: "Europe" }],
+    // Ista cena stoji u odgovoru na "Koliko kosta aplikacija?".
+    offers: {
+      "@type": "Offer",
+      name: s.usluge[0],
+      url: `https://popzify.com/${locale}/aplikacije`,
+      priceCurrency: "EUR",
+      price: 500,
+      priceSpecification: { "@type": "PriceSpecification", minPrice: 500, priceCurrency: "EUR" },
+    },
+  };
+
+  const pitanja = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: s.pitanja.items.map((p) => ({
+      "@type": "Question",
+      name: p.q,
+      acceptedAnswer: { "@type": "Answer", text: p.a },
+    })),
   };
 
   const apk = s.aplikacije.filter((a) => a.veze.some((v) => v.preuzimanje));
@@ -62,6 +81,10 @@ export default function Strana({ s, locale }: { s: StranaT; locale: Locale }) {
         type="application/ld+json"
         // Sadrzaj je nas, ne korisnicki unos.
         dangerouslySetInnerHTML={{ __html: JSON.stringify(usluga) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(pitanja) }}
       />
       <SmoothScroll />
       <Telefoni ekrani={s.aplikacije.map((a) => ({ id: a.id, src: a.ekran, poster: a.poster }))} />

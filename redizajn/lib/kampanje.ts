@@ -66,6 +66,8 @@ export type Kampanja = {
   radovi?: Odeljak & {
     items: { h: string; p: string; url: string; slika: string; interno?: string }[];
   };
+  /** Najniza cena, za pretrazivace i AI alate (schema.org Offer). Mora da stoji i u tekstu strane. */
+  ponuda?: { naziv: string; od: number };
   /** Pitanja koja se najcesce ponavljaju. */
   pitanja?: Odeljak & { items: { q: string; a: string }[] };
   /** Logotipi uz koje smo radili. */
