@@ -29,7 +29,9 @@ export function mozeDeljenje(): boolean {
 }
 
 async function skini(url: string): Promise<Response> {
-  const r = await fetch(url, { mode: "cors", credentials: "omit" });
+  // no-store: ista slika je mozda vec u kesu iz <img>, a taj odgovor je
+  // stigao bez CORS zaglavlja; Chrome bi ga ponovo upotrebio i fetch bi pao.
+  const r = await fetch(url, { mode: "cors", credentials: "omit", cache: "no-store" });
   if (!r.ok) throw new Error(`HTTP ${r.status}`);
   return r;
 }
