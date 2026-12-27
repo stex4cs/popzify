@@ -5,7 +5,9 @@ import { velicina, type Stavka } from "@/lib/galerija-zajedno";
 import {
   TURA,
   izaberiMesto,
-  mozeDeljenje,
+  nacinPreuzimanja,
+  preuzmiPojedinacno,
+  type Nacin,
   podeli,
   pripremiTuru,
   preuzmiJedan,
@@ -41,8 +43,11 @@ export default function Preuzimanje({
   const foto = useMemo(() => stavke.filter((r) => r.s.tip === "foto"), [stavke]);
   // Dijalog se otvara tek na klik, nikad na serveru, pa se uredjaj moze
   // proveriti odmah.
-  const [telefon, setTelefon] = useState(() => mozeDeljenje());
-  const [kvalitet, setKvalitet] = useState<Kvalitet>(() => (mozeDeljenje() ? "telefon" : "original"));
+  const [nacin, setNacin] = useState<Nacin>(() => nacinPreuzimanja());
+  const telefon = nacin === "ios";
+  const [kvalitet, setKvalitet] = useState<Kvalitet>(() =>
+    nacinPreuzimanja() === "racunar" ? "original" : "telefon",
+  );
 
   const [stanje, setStanje] = useState<"izbor" | "radi" | "spremno" | "gotovo" | "greska">("izbor");
   const [gotovo, setGotovo] = useState(0);
@@ -87,6 +92,18 @@ export default function Preuzimanje({
       } else {
         await preuzmiZip(fajlovi, ime, mesto, setGotovo);
       }
+      setStanje("gotovo");
+      meri();
+    } catch {
+      setStanje("greska");
+    }
+  }
+
+  async function naAndroid() {
+    setStanje("radi");
+    setGotovo(0);
+    try {
+      await preuzmiPojedinacno(fajlovi, setGotovo);
       setStanje("gotovo");
       meri();
     } catch {
@@ -184,7 +201,13 @@ export default function Preuzimanje({
           </div>
         )}
 
-        {stanje === "gotovo" && <p className={styles.poruka}>Gotovo. Fotografije su sačuvane.</p>}
+        {stanje === "gotovo" && (
+          <p className={styles.poruka}>
+            {nacin === "android"
+              ? "Gotovo. Fotografije su u Preuzimanjima i u galeriji telefona."
+              : "Gotovo. Fotografije su sačuvane."}
+          </p>
+        )}
         {stanje === "greska" && (
           <p className={styles.poruka}>
             Preuzimanje je prekinuto. Proverite internet i pokušajte ponovo.
@@ -210,6 +233,12 @@ export default function Preuzimanje({
                 </button>
               )}
             </>
+          ) : nacin === "android" ? (
+            (stanje === "izbor" || stanje === "greska") && (
+              <button type="button" className={styles.dugme} onClick={naAndroid}>
+                Preuzmi · {velicina(ukupno)}
+              </button>
+            )
           ) : (
             (stanje === "izbor" || stanje === "greska") && (
               <button type="button" className={styles.dugme} onClick={naRacunar}>
@@ -227,8 +256,14 @@ export default function Preuzimanje({
         {telefon && stanje === "spremno" && (
           <p className={styles.napomena}>Na iPhone-u u meniju izaberite „Sačuvaj slike“.</p>
         )}
-        {telefon && stanje === "izbor" && tura === 0 && fajlovi.length > 1 && (
-          <button type="button" className={styles.link} onClick={() => setTelefon(false)}>
+        {nacin === "android" && stanje === "izbor" && (
+          <p className={styles.napomena}>
+            Fotografije idu u Preuzimanja i vide se u galeriji telefona. Ako telefon pita da
+            dozvoli više preuzimanja, izaberite Dozvoli.
+          </p>
+        )}
+        {nacin !== "racunar" && stanje === "izbor" && tura === 0 && fajlovi.length > 1 && (
+          <button type="button" className={styles.link} onClick={() => setNacin("racunar")}>
             Radije kao ZIP arhiva
           </button>
         )}

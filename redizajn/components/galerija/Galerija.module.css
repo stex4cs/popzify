@@ -185,6 +185,10 @@
   max-width: 1100px;
 }
 
+.mestoTelefon {
+  display: none;
+}
+
 .naslovnaTekst .oznaka {
   color: rgba(236, 235, 255, 0.8);
 }
@@ -418,6 +422,7 @@
 
 .plocica {
   position: relative;
+  -webkit-tap-highlight-color: transparent;
   flex-grow: calc(var(--ar) * 100);
   flex-basis: calc(var(--ar) * var(--h));
   max-width: calc(var(--ar) * var(--h) * 2.2);
@@ -446,6 +451,9 @@
 }
 
 .otvori img {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -701,7 +709,7 @@
   background: #040308;
   display: flex;
   flex-direction: column;
-  touch-action: pan-y pinch-zoom;
+  touch-action: pinch-zoom;
 }
 
 .pregledVrh {
@@ -956,12 +964,25 @@
     padding-bottom: calc(var(--gutter) + 48px);
   }
 
-  .hudGore span + span {
+  /* Datum je vec u naslovu, gore ostaje mesto. */
+  .hudGore .hudDatum:not(:only-child) {
     display: none;
   }
 
+  /* Imena sto vece, a da najduze stane u sirinu ekrana (Unbounded je
+     sirok: ~0,74 em po slovu). */
   .imena {
-    margin-bottom: 22px;
+    margin: 12px 0 22px;
+    font-size: min(17vw, calc((100vw - 2 * var(--gutter)) / (var(--duz, 8) * 0.74)));
+  }
+
+  .hudGore {
+    display: none;
+  }
+
+  .mestoTelefon {
+    display: block;
+    margin-top: 6px;
   }
 
   .zasluge {

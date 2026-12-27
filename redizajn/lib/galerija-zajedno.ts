@@ -37,6 +37,8 @@ export type Manifest = {
   datum: string;
   mesto?: string;
   naslovna: string;
+  /** Tacka koju naslovna cuva pri secenju (lica), 0-1 po sirini i visini. */
+  fokus?: [number, number];
   istice: string | null;
   zasluge: { uloga: string; ime: string; popzify: boolean }[];
   delovi: Deo[];

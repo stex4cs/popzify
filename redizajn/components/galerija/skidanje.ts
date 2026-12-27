@@ -18,6 +18,35 @@ export type Fajl = { url: string; ime: string };
 /** Jedna tura za meni deljenja: iPhone ne voli stotine fajlova odjednom. */
 export const TURA = 20;
 
+export type Nacin = "ios" | "android" | "racunar";
+
+/**
+ * iPhone: meni za deljenje ("Sacuvaj slike" ide pravo u Fotografije).
+ * Android: svaka slika kao poseban fajl; Preuzimanja se vide u galeriji,
+ *   a meni za deljenje na Androidu nema "sacuvaj u galeriju".
+ * Racunar: ZIP.
+ */
+export function nacinPreuzimanja(): Nacin {
+  if (typeof navigator === "undefined") return "racunar";
+  const ua = navigator.userAgent;
+  const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  if (ios && mozeDeljenje()) return "ios";
+  if (/Android/.test(ua)) return "android";
+  if (mozeDeljenje()) return "ios"; // ostali telefoni sa deljenjem fajlova
+  return "racunar";
+}
+
+export async function preuzmiPojedinacno(fajlovi: Fajl[], napredak: (gotovo: number) => void) {
+  let br = 0;
+  for (const f of fajlovi) {
+    const r = await skini(f.url);
+    sacuvajBlob(await r.blob(), f.ime);
+    napredak(++br);
+    // Mali razmak: Chrome inace spoji brze uzastopne preuzimanja.
+    await new Promise((ok) => setTimeout(ok, 350));
+  }
+}
+
 export function mozeDeljenje(): boolean {
   if (typeof navigator === "undefined" || !("canShare" in navigator)) return false;
   if (!matchMedia("(pointer: coarse)").matches) return false;

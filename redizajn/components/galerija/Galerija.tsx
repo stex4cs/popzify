@@ -38,6 +38,14 @@ export default function Galerija({ manifest: m, izvor }: { manifest: Manifest; i
   const [otvoren, setOtvoren] = useState<number | null>(null);
   const [zaPreuzimanje, setZaPreuzimanje] = useState<string[] | null>(null);
 
+  // Dug dodir na slici pocinje biranje, kao u galeriji telefona.
+  const drzanje = useRef<{ tajmer: number; x: number; y: number } | null>(null);
+  const dugiDodir = useRef<string | null>(null);
+  const pusti = () => {
+    if (drzanje.current) clearTimeout(drzanje.current.tajmer);
+    drzanje.current = null;
+  };
+
   const brojFoto = sve.filter((r) => r.s.tip === "foto").length;
   const brojVideo = sve.length - brojFoto;
   const naslovna = sve.find((r) => r.s.id === m.naslovna) ?? sve[0];
@@ -80,6 +88,7 @@ export default function Galerija({ manifest: m, izvor }: { manifest: Manifest; i
             src={naslovna.velika.endsWith(".mp4") ? naslovna.mala : naslovna.velika}
             alt=""
             fetchPriority="high"
+            style={m.fokus ? { objectPosition: `${m.fokus[0] * 100}% ${m.fokus[1] * 100}%` } : undefined}
           />
         )}
         <div className={styles.zatamni} aria-hidden />
@@ -94,13 +103,17 @@ export default function Galerija({ manifest: m, izvor }: { manifest: Manifest; i
           <span>POPZIFY</span>
         </a>
         <div className={styles.hudGore}>
-          <span>{datumKratko(m.datum)}</span>
+          <span className={styles.hudDatum}>{datumKratko(m.datum)}</span>
           {m.mesto && <span>{m.mesto}</span>}
         </div>
 
         <div className={styles.naslovnaTekst}>
           <p className={styles.oznaka}>Venčanje · {datumLepo(m.datum)}</p>
-          <h1 className={styles.imena}>
+          {m.mesto && <p className={`${styles.oznaka} ${styles.mestoTelefon}`}>{m.mesto}</p>}
+          <h1
+            className={styles.imena}
+            style={{ "--duz": Math.max(...imena.map((x) => x.length + (x === imena[1] ? 2 : 0))) } as React.CSSProperties}
+          >
             {imena.length === 2 ? (
               <>
                 {imena[0]}
@@ -217,6 +230,29 @@ export default function Galerija({ manifest: m, izvor }: { manifest: Manifest; i
                     key={s.id}
                     className={`${styles.plocica} ${izabrana ? styles.izabrana : ""}`}
                     style={{ "--ar": (s.w / s.h).toFixed(4) } as React.CSSProperties}
+                    onContextMenu={(e) => s.tip === "foto" && e.preventDefault()}
+                    onTouchStart={(e) => {
+                      if (s.tip !== "foto" || e.touches.length > 1) return;
+                      const t = e.touches[0];
+                      pusti();
+                      drzanje.current = {
+                        x: t.clientX,
+                        y: t.clientY,
+                        tajmer: window.setTimeout(() => {
+                          dugiDodir.current = s.id;
+                          setBiranje(true);
+                          setIzabrane((st) => new Set(st).add(s.id));
+                          navigator.vibrate?.(12);
+                        }, 450),
+                      };
+                    }}
+                    onTouchMove={(e) => {
+                      const d = drzanje.current;
+                      const t = e.touches[0];
+                      if (d && Math.hypot(t.clientX - d.x, t.clientY - d.y) > 10) pusti();
+                    }}
+                    onTouchEnd={pusti}
+                    onTouchCancel={pusti}
                   >
                     <i aria-hidden />
                     <button
@@ -224,6 +260,10 @@ export default function Galerija({ manifest: m, izvor }: { manifest: Manifest; i
                       className={styles.otvori}
                       aria-label={s.tip === "video" ? `Pusti video ${s.ime}` : `Otvori ${s.ime}`}
                       onClick={() => {
+                        if (dugiDodir.current === s.id) {
+                          dugiDodir.current = null; // ovaj dodir je vec izabrao sliku
+                          return;
+                        }
                         if (aktivnoBiranje && s.tip === "foto") prebaci(s.id);
                         else setOtvoren(idx);
                       }}
@@ -365,7 +405,18 @@ function Pregled({
   preuzmi: (id: string) => void;
 }) {
   const r = sve[indeks];
-  const dodir = useRef<{ x: number; y: number } | null>(null);
+  const dodir = useRef<{ x: number; y: number; smer: "x" | "y" | null } | null>(null);
+  const scena = useRef<HTMLDivElement>(null);
+
+  const pomeri = (x: number, y: number, glatko: boolean) => {
+    const el = scena.current;
+    if (!el) return;
+    el.style.transition = glatko ? "transform .28s cubic-bezier(.22,1,.36,1), opacity .28s" : "none";
+    el.style.transform = x || y ? `translate3d(${x}px, ${y}px, 0)` : "";
+    el.style.opacity = y > 0 ? String(Math.max(0.35, 1 - y / 500)) : "";
+  };
+  // Nova slika uvek krece sa mesta.
+  useEffect(() => pomeri(0, 0, false), [indeks]);
 
   const idi = useCallback(
     (k: number) => postavi(Math.min(sve.length - 1, Math.max(0, indeks + k))),
@@ -415,8 +466,26 @@ function Pregled({
       aria-modal="true"
       aria-label="Pregled"
       onTouchStart={(e) => {
+        // Dva prsta ili uvecan ekran: to je zumiranje, ne listanje.
+        if (e.touches.length > 1 || (window.visualViewport?.scale ?? 1) > 1.01) {
+          dodir.current = null;
+          return;
+        }
         const t = e.touches[0];
-        dodir.current = { x: t.clientX, y: t.clientY };
+        dodir.current = { x: t.clientX, y: t.clientY, smer: null };
+      }}
+      onTouchMove={(e) => {
+        const p = dodir.current;
+        if (!p || e.touches.length > 1) return;
+        const t = e.touches[0];
+        const dx = t.clientX - p.x;
+        const dy = t.clientY - p.y;
+        if (!p.smer && Math.hypot(dx, dy) > 8) p.smer = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
+        if (p.smer === "x") {
+          // Na krajevima niza slika se opire.
+          const kraj = (dx > 0 && indeks === 0) || (dx < 0 && indeks === sve.length - 1);
+          pomeri(kraj ? dx * 0.3 : dx, 0, false);
+        } else if (p.smer === "y" && dy > 0) pomeri(0, dy, false);
       }}
       onTouchEnd={(e) => {
         const p = dodir.current;
@@ -425,8 +494,18 @@ function Pregled({
         const t = e.changedTouches[0];
         const dx = t.clientX - p.x;
         const dy = t.clientY - p.y;
-        if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) idi(dx < 0 ? 1 : -1);
-        else if (dy > 90 && Math.abs(dy) > Math.abs(dx)) zatvori();
+        if (p.smer === "x" && Math.abs(dx) > 60) {
+          const k = dx < 0 ? 1 : -1;
+          if (sve[indeks + k]) {
+            pomeri(dx < 0 ? -window.innerWidth : window.innerWidth, 0, true);
+            setTimeout(() => idi(k), 180);
+            return;
+          }
+        } else if (p.smer === "y" && dy > 110) {
+          zatvori();
+          return;
+        }
+        pomeri(0, 0, true);
       }}
     >
       <div className={styles.pregledVrh}>
@@ -462,7 +541,7 @@ function Pregled({
         </div>
       </div>
 
-      <div className={styles.pregledScena}>
+      <div className={styles.pregledScena} ref={scena}>
         {r.s.tip === "foto" ? (
           // Mala slika stoji ispod dok velika ne stigne: nema praznog ekrana.
           <div
