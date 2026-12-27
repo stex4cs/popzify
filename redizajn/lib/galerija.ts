@@ -95,7 +95,10 @@ async function procitajManifest(slug: string, p: Potpisnik | null): Promise<Mani
   const r = await fetch(`${p.osnova}manifest.json?${p.upit}&X-Amz-Signature=${p.potpisi("manifest.json")}`, {
     cache: "no-store",
   });
-  if (!r.ok) return null;
+  // Samo "nema takve galerije" je null. Svaka druga greska (R2 trenutno ne
+  // odgovara) se baca: greska se ne kesira, a null bi drzao 404 do sat vremena.
+  if (r.status === 404) return null;
+  if (!r.ok) throw new Error(`R2 manifest: HTTP ${r.status}`);
   return r.json();
 }
 
