@@ -54,6 +54,12 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
 
+  // Galerije klijenata ne idu u pretragu. Ne zabranjujemo ih u robots.txt:
+  // tada pretrazivac ne vidi noindex, a i neki pregledi linkova postuju robots.
+  async headers() {
+    return [{ source: "/g/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] }];
+  },
+
   async redirects() {
     // Pocetna i strane bez oznake jezika (popzify.com, popzify.com/reels)
     // ne idu odavde nego iz proxy.ts: jezik se bira po drzavi posetioca,

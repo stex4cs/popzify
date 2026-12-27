@@ -72,9 +72,11 @@ export function putanja(kljuc: string): string {
 
 /** Kljucevi fajlova jedne stavke, istim redom kao potpisi. */
 export function kljucevi(s: Stavka): string[] {
+  // Original je pod svojim ID-jem (ID zavisi od sadrzaja fajla), pa
+  // zamenjena slika dobija novu adresu i kes je ne vraca staru.
   return s.tip === "foto"
-    ? [`t/${s.id}.webp`, `w/${s.id}.jpg`, `o/${s.ime}`]
-    : [`p/${s.id}.jpg`, `v/${s.id}.mp4`, `o/${s.ime}`];
+    ? [`t/${s.id}.webp`, `w/${s.id}.jpg`, `o/${s.id}/${s.ime}`]
+    : [`p/${s.id}.jpg`, `v/${s.id}.mp4`, `o/${s.id}/${s.ime}`];
 }
 
 export function adresa(izv: Izvor, kljuc: string, potpis?: string): string {

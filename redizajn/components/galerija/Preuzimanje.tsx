@@ -23,6 +23,17 @@ function imeTelefon(ime: string) {
   return ime.replace(/\.[^.]+$/, "") + ".jpg";
 }
 
+/** "A.png" i "A.jpg" u verziji za telefon postaju isto ime: u ZIP-u bi se pregazili. */
+function jedinstvena(f: Fajl[]): Fajl[] {
+  const vidjena = new Map<string, number>();
+  return f.map((x) => {
+    const k = x.ime.toLowerCase();
+    const n = vidjena.get(k) ?? 0;
+    vidjena.set(k, n + 1);
+    return n === 0 ? x : { ...x, ime: x.ime.replace(/(\.[^.]+)?$/, `-${n + 1}$1`) };
+  });
+}
+
 export function fotografija(n: number) {
   const d = n % 10;
   const s = n % 100;
@@ -54,8 +65,10 @@ export default function Preuzimanje({
   const [tura, setTura] = useState(0);
   const [spremni, setSpremni] = useState<File[]>([]);
 
-  const fajlovi: Fajl[] = foto.map((r) =>
-    kvalitet === "telefon" ? { url: r.velika, ime: imeTelefon(r.s.ime) } : { url: r.original, ime: r.s.ime },
+  const fajlovi: Fajl[] = jedinstvena(
+    foto.map((r) =>
+      kvalitet === "telefon" ? { url: r.velika, ime: imeTelefon(r.s.ime) } : { url: r.original, ime: r.s.ime },
+    ),
   );
   const ukupno = foto.reduce((a, r) => a + (kvalitet === "telefon" ? r.s.velW : r.s.vel), 0);
   const ture = Math.ceil(fajlovi.length / TURA);

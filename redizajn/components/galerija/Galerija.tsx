@@ -40,7 +40,9 @@ export default function Galerija({ manifest: m, izvor }: { manifest: Manifest; i
 
   // Dug dodir na slici pocinje biranje, kao u galeriji telefona.
   const drzanje = useRef<{ tajmer: number; x: number; y: number } | null>(null);
-  const dugiDodir = useRef<string | null>(null);
+  // Posle dugog dodira iPhone ponekad ne posalje klik; zato vreme, a ne
+  // zastavica koja bi progutala sledeci obican dodir.
+  const dugiDodir = useRef<{ id: string; t: number } | null>(null);
   const pusti = () => {
     if (drzanje.current) clearTimeout(drzanje.current.tajmer);
     drzanje.current = null;
@@ -85,7 +87,7 @@ export default function Galerija({ manifest: m, izvor }: { manifest: Manifest; i
           // eslint-disable-next-line @next/next/no-img-element
           <img
             className={styles.naslovnaSlika}
-            src={naslovna.velika.endsWith(".mp4") ? naslovna.mala : naslovna.velika}
+            src={naslovna.s.tip === "video" ? naslovna.mala : naslovna.velika}
             alt=""
             fetchPriority="high"
             style={m.fokus ? { objectPosition: `${m.fokus[0] * 100}% ${m.fokus[1] * 100}%` } : undefined}
@@ -98,8 +100,23 @@ export default function Galerija({ manifest: m, izvor }: { manifest: Manifest; i
         <span className={`${styles.ugao} ${styles.ugaoDD}`} aria-hidden />
 
         <a className={styles.znak} href={`/sr/svadbe?${POPZIFY_UTM}`} aria-label="Popzify">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/2_play.svg" alt="" width={28} height={28} />
+          {/* Samo slovo P iz znaka (supljina je play trougao), bez podloge i prstena. */}
+          <svg viewBox="162 132 188 250" aria-hidden>
+            <defs>
+              <linearGradient id="galerija-p" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stopColor="#C7C8FF" />
+                <stop offset=".35" stopColor="#7C7FF7" />
+                <stop offset=".7" stopColor="#4F46E5" />
+                <stop offset="1" stopColor="#B66DFF" />
+              </linearGradient>
+            </defs>
+            <path
+              fill="url(#galerija-p)"
+              fillRule="evenodd"
+              transform="translate(-16 -2)"
+              d="M190 136H276A88 88 0 0 1 276 312H246V370A10 10 0 0 1 236 380H190A10 10 0 0 1 180 370V146A10 10 0 0 1 190 136ZM248 186L248 262L312 224Z"
+            />
+          </svg>
           <span>POPZIFY</span>
         </a>
         <div className={styles.hudGore}>
@@ -239,7 +256,7 @@ export default function Galerija({ manifest: m, izvor }: { manifest: Manifest; i
                         x: t.clientX,
                         y: t.clientY,
                         tajmer: window.setTimeout(() => {
-                          dugiDodir.current = s.id;
+                          dugiDodir.current = { id: s.id, t: Date.now() };
                           setBiranje(true);
                           setIzabrane((st) => new Set(st).add(s.id));
                           navigator.vibrate?.(12);
@@ -260,10 +277,9 @@ export default function Galerija({ manifest: m, izvor }: { manifest: Manifest; i
                       className={styles.otvori}
                       aria-label={s.tip === "video" ? `Pusti video ${s.ime}` : `Otvori ${s.ime}`}
                       onClick={() => {
-                        if (dugiDodir.current === s.id) {
-                          dugiDodir.current = null; // ovaj dodir je vec izabrao sliku
-                          return;
-                        }
+                        const dd = dugiDodir.current;
+                        dugiDodir.current = null;
+                        if (dd && dd.id === s.id && Date.now() - dd.t < 1000) return; // vec izabrana dugim dodirom
                         if (aktivnoBiranje && s.tip === "foto") prebaci(s.id);
                         else setOtvoren(idx);
                       }}

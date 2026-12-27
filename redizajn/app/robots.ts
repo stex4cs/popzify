@@ -5,7 +5,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/api/", "/g/"],
+      disallow: ["/api/"],
     },
     sitemap: "https://popzify.com/sitemap.xml",
     host: "https://popzify.com",
