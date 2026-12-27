@@ -58,3 +58,6 @@ next-env.d.ts
 # Izvorni dizajn fajlovi (PNG/JPG, 23 MB). Na sajt ide samo webp iz
 # public/design/, napravljen iz ovih.
 public/DIZAJN/
+
+# galerije: lokalna proba (alat galerija.py --lokalno)
+/public/_galerija
